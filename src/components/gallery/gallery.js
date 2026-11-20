@@ -45,24 +45,12 @@ class Gallery extends ListManager {
         return /** @type {Gallery} */ (getArpaElementWithTag(element, 'arpa-gallery'));
     }
 
-    /**
-     * Returns the default configuration for the gallery.
-     * @returns {GalleryConfigType} The default configuration.
-     */
     getDefaultConfig() {
         const superConfig = super.getDefaultConfig();
         /** @type {GalleryConfigType} */
         const conf = {
             activeClass: 'gallery--active',
             activityTimeout: 3000,
-            blueprint: () => {
-                let superBlueprint = superConfig?.blueprint;
-                if (typeof superBlueprint === 'function') {
-                    superBlueprint = superBlueprint.call(this);
-                }
-                const blueprint = html`${superBlueprint}${ListManager.prototype.$renderTemplate.call(this)}`;
-                return blueprint;
-            },
             autoplay: false,
             controlsHiddenClass: 'gallery--hide-controls',
             controlsComponent: 'gallery-controls',
@@ -96,7 +84,10 @@ class Gallery extends ListManager {
             playInterval: 5,
             tagName: 'arpa-gallery',
             thumbnailsPosition: 'bottom',
-            views: ['full']
+            views: ['full'],
+            nodesConfig: {
+                items: { mustRender: true }
+            }
         };
         return mergeObjects(superConfig, conf);
     }
@@ -197,15 +188,14 @@ class Gallery extends ListManager {
     }
 
     async $initializeNodes() {
-        super.$initializeNodes();
-        await this.onNodesReady();
-        this.controls = /** @type {GalleryControls | null} */ (this.querySelector('gallery-controls'));
+        await super.$initializeNodes();
+        this.controls = /** @type {GalleryControls} */ (this.querySelector('gallery-controls'));
         this.footerNode = this.querySelector('.gallery__footer');
         this.headerNode = this.querySelector('.gallery__header');
         this.bodyNode = this.querySelector('.gallery__body');
         /** @type {HTMLElement | null} */
         this.viewNode = this.querySelector('.gallery__view');
-        this.controls?.promise && (await this.controls?.promise);
+        'promise' in this.controls && (await this.controls?.promise);
         /** @type {GallerySettings | null} */
         this.settings = this.querySelector('gallery-settings');
         this.getProp('autoplay') && this.play();
