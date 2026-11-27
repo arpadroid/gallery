@@ -40,6 +40,9 @@
             "lblBottom": "Bottom",
             "lblLeft": "Left",
             "lblRight": "Right",
+            "lblDefault": "Default",
+            "lblOverlay": "Overlay",
+            "lblLayout": "Layout",
             "lblPlayInterval": "Play interval"
         }
     }

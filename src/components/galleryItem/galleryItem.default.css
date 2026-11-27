@@ -24,11 +24,12 @@
     }
 
     circular-spinner {
-        --spinner-size: 120px;
+        --spinner-size: 7.5rem;
     }
 }
 
 .galleryItem__titleWrapper {
+    z-index: 1;
     margin: 0;
 }
 
@@ -51,7 +52,7 @@
     bottom: 1rem;
     left: 1rem;
     display: none;
-    max-width: 800px;
+    max-width: 50rem;
     max-height: 60dvh;
     padding: 1rem 1.5rem;
     margin: 0 auto;
@@ -60,7 +61,7 @@
     font-weight: 500;
     line-height: 1.8rem;
     background-color: var(--overlay-95);
-    border-radius: 8px;
+    border-radius: 0.5rem;
     box-shadow: var(--comboBox-shadow);
     opacity: 0;
     transition: var(--theme-transition);

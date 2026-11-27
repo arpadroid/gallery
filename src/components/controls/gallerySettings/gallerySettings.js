@@ -8,6 +8,7 @@
  * @typedef {import('@arpadroid/forms').NumberField} NumberField
  * @typedef {import('../galleryThumbnailControl/galleryThumbnailControl').default} GalleryThumbnailControl
  * @typedef {import('@arpadroid/navigation').IconMenu} IconMenu
+ * @typedef {import('./gallerySettings.types').GallerySettingsConfigType} GallerySettingsConfigType
  * @typedef {import('./gallerySettings.types').GallerySettingsType} GallerySettingsType
  * @typedef {import('../galleryThumbnailControl/galleryThumbnailControl').ThumbnailsPositionType} ThumbnailsPositionType
  * @typedef {import('@arpadroid/ui').Tooltip} Tooltip
@@ -23,16 +24,20 @@ class GallerySettings extends GalleryControl {
     ////////////////////////////
     getDefaultConfig() {
         this.i18nKey = 'gallery.controls.settings';
-        this.bind('onSubmit', 'updatePlayInterval', 'updateThumbnailsPosition');
-        return mergeObjects(super.getDefaultConfig(), {
+        /** @type {GallerySettingsConfigType} */
+        const conf = {
             icon: 'settings',
             className: 'gallerySettings',
             lblSettings: '{i18n:lblSettings}',
             lblTop: this.i18nText('lblTop'),
             lblLeft: this.i18nText('lblLeft'),
             lblRight: this.i18nText('lblRight'),
-            lblBottom: this.i18nText('lblBottom')
-        });
+            lblBottom: this.i18nText('lblBottom'),
+            lblDefault: this.i18nText('lblDefault'),
+            lblOverlay: this.i18nText('lblOverlay'),
+            lblLayout: this.i18nText('lblLayout')
+        };
+        return mergeObjects(super.getDefaultConfig(), conf);
     }
 
     async $initializeProperties() {
@@ -50,6 +55,7 @@ class GallerySettings extends GalleryControl {
         /** @type {GallerySettingsType | undefined} */
         this.settings = {
             playInterval: this.getPlayInterval(),
+            layout: this.getLayout(),
             thumbnailsPosition: this.getThumbnailsPosition()
         };
     }
@@ -81,6 +87,10 @@ class GallerySettings extends GalleryControl {
         return value ? parseInt(value, 10) : null;
     }
 
+    getLayout() {
+        return localStorage.getItem('gallery:layout') || this.gallery?.getProp('layout') || 'default';
+    }
+
     // #endregion
 
     /////////////////////////////
@@ -104,7 +114,17 @@ class GallerySettings extends GalleryControl {
      */
     updatePlayInterval(value) {
         localStorage.setItem('gallery:playInterval', String(value));
-        this.gallery?.isPlaying && this.gallery?.play(false);
+        // this.gallery.isPlaying && this.gallery.play(false);
+    }
+
+    /**
+     * Updates the layout.
+     * @param {string} value
+     */
+    updateLayout(value) {
+        localStorage.setItem('gallery:layout', value);
+        this.gallery?.setAttribute('layout', value);
+        this.gallery?.nodes.controls.setAttribute('layout', value);
     }
 
     // #endregion
@@ -114,7 +134,7 @@ class GallerySettings extends GalleryControl {
     ////////////////////////////
 
     $renderTemplate() {
-        const { playInterval, thumbnailsPosition } = this.settings || {};
+        const { playInterval, thumbnailsPosition, layout } = this.settings || {};
         return html`
             <arpa-node
                 tag="icon-menu"
@@ -135,23 +155,50 @@ class GallerySettings extends GalleryControl {
                             variant="compact"
                             id="${this.gallery?.getProp('id') || 'gallery'}-filters-form"
                             has-submit="false"
+                            $on-submit="{onSubmit}"
                         >
-                            <group-field open id="general" icon="settings" label="${this.i18nText('lblGeneral')}">
+                            <group-field
+                                open
+                                is-collapsible
+                                id="general"
+                                icon="settings"
+                                label="${this.i18nText('lblGeneral')}"
+                            >
                                 <number-field
                                     class="gallerySettings__playInterval"
                                     id="playInterval"
                                     value="${playInterval}"
                                     min="1"
                                     max="60"
+                                    $on-change="{updatePlayInterval}"
                                 >
                                     <arpa-zone name="label">${this.i18n('lblPlayInterval')}</arpa-zone>
                                 </number-field>
+                            </group-field>
+                            <group-field
+                                open
+                                is-collapsible
+                                id="layout-group"
+                                icon="settings"
+                                label="${this.i18nText('lblLayout')}"
+                            >
+                                <select-combo
+                                    class="gallerySettings__layout"
+                                    id="layout"
+                                    value="${layout}"
+                                    label="{lblLayout}"
+                                    $on-change="{updateLayout}"
+                                >
+                                    <select-option value="default" label="{lblDefault}"></select-option>
+                                    <select-option value="overlay" label="{lblOverlay}"></select-option>
+                                </select-combo>
+
                                 <select-combo
                                     class="gallerySettings__thumbnailsPosition"
                                     id="thumbnailsPosition"
                                     value="${thumbnailsPosition}"
                                     label="{i18n:lblThumbnailsPosition}"
-                                    on-change="{updateThumbnailsPosition}"
+                                    $on-change="{updateThumbnailsPosition}"
                                 >
                                     <select-option value="top" label="{lblTop}"></select-option>
                                     <select-option value="bottom" label="{lblBottom}"></select-option>
@@ -176,46 +223,22 @@ class GallerySettings extends GalleryControl {
         await super.$initializeNodes();
         this.tooltip = /** @type {Tooltip | null} */ (this.menuNode?.nodes?.tooltip);
         this.setTooltipPosition('top-right');
-        await this._initializeIconMenu();
-        this._initializeForm();
-        return true;
-    }
-
-    async _initializeIconMenu() {
         this.menuNode = /** @type {IconMenu} */ (this.nodes.menu);
-        await this.onNodesReady();
         this.menuNode.setAttribute('variant', 'compact');
         this.menuNode.button?.setAttribute('aria-label', this.i18nText('lblSettings'));
         this.nav = /** @type {NavList} */ (this.menuNode?.nodes.nav);
-    }
-
-    async _initializeForm() {
-        await this.nav?.onRendered();
-        await new Promise(resolve => setTimeout(resolve, 10));
-        this.form = /** @type {FormComponent | null} */ (this.nav?.querySelector('arpa-form'));
-        await this.form?.promise;
-        this.onSubmit && this.form?.onSubmit(this.onSubmit);
-        this.playIntervalField = /** @type {NumberField | null} */ (
-            this.querySelector('.gallerySettings__playInterval')
-        );
-        this.playIntervalField?.on('change', this.updatePlayInterval);
-        this.thumbPositionField = this.form?.getField('thumbnailsPosition');
-        this.thumbPositionField?.on('change', this.updateThumbnailsPosition);
+        await this.nav?.waitForNodes(this.nodes, { onRendered: true });
+        this.form = /** @type {FormComponent | null} */ (this.nav?.nodes.form);
         return true;
     }
+
+    async _initializeIconMenu() {}
 
     // #endregion
 
     /////////////////////////////
     // #region Lifecycle
     ////////////////////////////
-
-    /**
-     * Updates the list filters.
-     */
-    async update() {
-        await this.promise;
-    }
 
     /**
      * Handles the form submit event.

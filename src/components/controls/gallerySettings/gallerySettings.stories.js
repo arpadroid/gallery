@@ -60,7 +60,7 @@ export const Test = {
         });
 
         await step('Focuses the settings button and displays the tooltip', async () => {
-            await userEvent.click(button, { delay: 50 });
+            await userEvent.click(button, { delay: 10 });
             await waitFor(() => {
                 expect(within(button).getByText('Settings')).toBeVisible();
             });
@@ -77,21 +77,18 @@ export const Test = {
         let combo;
 
         await step('Opens the thumbnail position dropdown', async () => {
-            const dropdown = await waitFor(() => canvas.getByLabelText('Thumbnails position'));
-            await userEvent.click(dropdown);
-            await waitFor(() => {
-                combo = within(document.querySelector('select-options'));
-                expect(combo?.getByText('Top')).toBeInTheDocument();
-                expect(combo?.getByText('Bottom')).toBeInTheDocument();
-                expect(combo?.getByText('Left')).toBeInTheDocument();
-                expect(combo?.getByText('Right')).toBeInTheDocument();
-            });
+            const dropdown = canvas.getByLabelText('Thumbnails position');
+            await userEvent.click(dropdown, { delay: 10 });
+            combo = canvas.getByRole('listbox');
+            expect(within(combo).getByText('Top')).toBeInTheDocument();
+            expect(within(combo).getByText('Bottom')).toBeInTheDocument();
+            expect(within(combo).getByText('Left')).toBeInTheDocument();
+            expect(within(combo).getByText('Right')).toBeInTheDocument();
         });
 
         await step('Sets the thumbnails position to "Right"', async () => {
-            const option = combo.getByText('Right');
+            const option = within(combo).getByText('Right');
             await userEvent.click(option);
-            
             await waitFor(() => {
                 const thumbs = canvasElement.querySelector('gallery-thumbnails');
                 expect(thumbs).toHaveAttribute('position', 'right');
@@ -99,8 +96,8 @@ export const Test = {
         });
 
         await step('Sets the thumbnails position to "left"', async () => {
-            const option = combo.getByText('Left');
-            await userEvent.click(option, { delay: 50 });
+            const option = within(combo).getByText('Left');
+            await userEvent.click(option, { delay: 10 });
             await waitFor(() => {
                 const node = galleryNode.querySelector('gallery-thumbnails');
                 expect(node).toBeInTheDocument();

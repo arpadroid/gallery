@@ -35,20 +35,20 @@
     },
     "homepage": "https://github.com/arpadroid/gallery#readme",
     "devDependencies": {
-        "@babel/preset-env": "^8.0.2"
+        "@babel/preset-env": "^8.0.7"
     },
     "peerDependencies": {
-        "@arpadroid/module": "file:../module",
-        "@arpadroid/style-bun": "file:../style-bun",
         "@arpadroid/context": "file:../context",
         "@arpadroid/forms": "file:../forms",
         "@arpadroid/i18n": "file:../i18n",
+        "@arpadroid/list-manager": "file:../list-manager",
         "@arpadroid/lists": "file:../lists",
+        "@arpadroid/module": "file:../module",
         "@arpadroid/navigation": "file:../navigation",
         "@arpadroid/resources": "file:../resources",
         "@arpadroid/services": "file:../services",
+        "@arpadroid/style-bun": "file:../style-bun",
         "@arpadroid/tools": "file:../tools",
-        "@arpadroid/ui": "file:../ui",
-        "@arpadroid/list-manager": "file:../list-manager"
+        "@arpadroid/ui": "file:../ui"
     }
 }
