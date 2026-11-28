@@ -227,7 +227,6 @@ class GallerySettings extends GalleryControl {
         this.menuNode.setAttribute('variant', 'compact');
         this.menuNode.button?.setAttribute('aria-label', this.i18nText('lblSettings'));
         this.nav = /** @type {NavList} */ (this.menuNode?.nodes.nav);
-        await this.nav?.waitForNodes(this.nodes, { onRendered: true });
         this.form = /** @type {FormComponent | null} */ (this.nav?.nodes.form);
         return true;
     }
