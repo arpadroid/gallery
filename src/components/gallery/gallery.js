@@ -73,7 +73,6 @@ class Gallery extends ListManager {
             view: 'full',
             trackActivity: true,
             hasControls: true,
-            hasItemsTransition: true,
             hasResource: true,
             imageSize: 'full_screen',
             itemComponent: GalleryItem,

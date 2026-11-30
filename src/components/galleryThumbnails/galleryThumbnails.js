@@ -24,7 +24,6 @@ class GalleryThumbnails extends List {
             itemComponent: GalleryThumbnail,
             itemTag: 'gallery-thumbnail',
             hasArrows: true,
-            hasItemsTransition: false,
             selectedClass: 'galleryThumbnail--selected'
         });
     }
