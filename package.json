@@ -35,7 +35,7 @@
     },
     "homepage": "https://github.com/arpadroid/gallery#readme",
     "devDependencies": {
-        "@babel/preset-env": "^8.0.7"
+        "@babel/preset-env": "^8.1.5"
     },
     "peerDependencies": {
         "@arpadroid/context": "file:../context",
