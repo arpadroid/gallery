@@ -8,7 +8,8 @@ class GalleryFullScreen extends GalleryControl {
             className: 'galleryFullScreen',
             icon: 'fullscreen',
             label: '{i18n:lblEnterFullScreen}',
-            labelText: '{i18n:lblToggleFullScreen}'
+            labelText: '{i18n:lblToggleFullScreen}',
+            tooltipPosition: 'top-left'
         });
     }
 

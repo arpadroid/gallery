@@ -10,8 +10,10 @@
  * @typedef {import('@storybook/web-components-vite').ArgTypes} ArgTypes
  */
 
-import { attrString, formatDate } from '@arpadroid/tools';
-import artists from '../../../node_modules/@arpadroid/lists/src/mockData/artists.json';
+import { attrString } from '@arpadroid/tools';
+
+import wallpapers from '../../../node_modules/@arpadroid/lists/src/mockData/wallpapers.json';
+
 import { within } from 'storybook/test';
 
 /**
@@ -37,22 +39,16 @@ const html = String.raw;
  * @param {Record<string, any>[]} payload
  * @returns {Promise<void>}
  */
-export async function initializeList(id, payload = artists) {
+export async function initializeList(id, payload = wallpapers) {
     const list = /** @type {Gallery | null} */ (document.getElementById(id));
     /** @type {ListResource | undefined} */
     const resource = list?.listResource;
     resource?.mapItem(item => {
-        const dob = formatDate(item.dateOfBirth, 'YYYY') || item.dateOfBirth;
-        const dod = formatDate(item.dateOfDeath, 'YYYY') || item.dateOfDeath;
-        const lived = `${dob} - ${dod}` || dob;
-        const authorName = `${item.firstName}${item.lastName ? ' ' + item.lastName : ''}`;
         return {
             ...item,
-            title: authorName,
-            lifeSpan: lived,
-            image: item.portraitURL,
-            thumbnail: item.portraitURL,
-            caption: item.legacy
+            image: item.imageURL,
+            thumbnail: item.imageURL,
+            caption: item.description
         };
     });
     resource?.setItems(payload);
@@ -80,6 +76,8 @@ export async function playSetup(canvasElement, opt = {}) {
 /**
  * Renders the gallery.
  * @param {import('./gallery.types').GalleryConfigType} args
+ * @param {string} tag
+ * @param {() => string} renderItemTemplate
  * @returns {string}
  */
 export function renderStatic(args, tag = 'arpa-gallery', renderItemTemplate = () => html``) {

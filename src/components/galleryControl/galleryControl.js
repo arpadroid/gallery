@@ -72,6 +72,10 @@ class GalleryControl extends ArpaElement {
     }
 
     getTooltipPosition() {
+        const prop = this.getProp('tooltip-position');
+        if (prop) {
+            return prop;
+        }
         const controls = (this.gallery?.getControls() || []).map(control => 'gallery-' + camelToDashed(control));
         const tagName = this.tagName.toLowerCase();
         const isFirstControl = controls?.indexOf(tagName) === 0;

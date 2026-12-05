@@ -145,6 +145,7 @@ class GallerySettings extends GalleryControl {
                 icon="{icon}"
                 label="{label}"
                 tooltip="{btnLabel}"
+                tooltip-position="top"
             >
                 <arpa-zone name="tooltip">{lblSettings}</arpa-zone>
                 <arpa-zone name="nav">
