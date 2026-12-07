@@ -35,8 +35,7 @@ class GalleryItem extends ListManagerItem {
     $renderTemplate() {
         return html`<arpa-node {wrapperAttr()}>
             <div class="galleryItem__contentWrapper">{titleWrapper}{content}{image}</div>
-            <arpa-node tag="truncate-text" name="caption" max-lines="2" defer="hasCaption">
-            </arpa-node>
+            <arpa-node tag="truncate-text" name="caption" max-lines="2"></arpa-node>
         </arpa-node>`;
     }
 

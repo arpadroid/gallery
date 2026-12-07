@@ -21,7 +21,6 @@ const GalleryPlayStory = {
     },
     title: 'Gallery/Controls/Play Prev Next',
     render: args => {
-        console.log('hi');
         return html` <arpa-gallery ${$attr(args)}></arpa-gallery> `;
     },
     play: async ({ canvasElement }) => {
@@ -54,13 +53,13 @@ export const Test = {
         await step('Clicks the play control and verifies state', async () => {
             const playControl = await waitFor(() => canvas.getByRole('button', { name: 'Play' }));
             await waitFor(() => {
-                expect(canvas.getByRole('heading', { level: 2, name: 'Phidias' })).toBeInTheDocument();
+                expect(canvas.getByRole('heading', { level: 2, name: 'Greece' })).toBeInTheDocument();
             });
             await userEvent.click(playControl, { delay: 100 });
             await waitFor(() => expect(playControl).toHaveTextContent('Pause'));
             expect(playControl.querySelector('arpa-icon')).toHaveTextContent('pause');
             await waitFor(() => {
-                expect(canvas.getByText('Leonardo da Vinci')).toBeVisible();
+                expect(canvas.getByText('The Mountains')).toBeVisible();
             });
         });
 
@@ -90,7 +89,7 @@ export const Test = {
         await step('Clicks the previous button and verifies state', async () => {
             await userEvent.click(prevControl, { delay: 100 });
             await waitFor(() => {
-                expect(canvas.getByRole('heading', { level: 2, name: 'Henri Rousseau' })).toBeInTheDocument();
+                expect(canvas.getByRole('heading', { level: 2, name: 'Manhattan' })).toBeInTheDocument();
             });
         });
 
@@ -112,7 +111,7 @@ export const Test = {
         await step('Clicks the next button and verifies state', async () => {
             await userEvent.click(nextControl, { delay: 100 });
             await waitFor(() => {
-                expect(canvas.getByRole('heading', { level: 2, name: 'Leonardo da Vinci' })).toBeInTheDocument();
+                expect(canvas.getByRole('heading', { level: 2, name: 'The Mountains' })).toBeInTheDocument();
             });
         });
     }

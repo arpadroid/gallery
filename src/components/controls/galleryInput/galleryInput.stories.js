@@ -59,8 +59,8 @@ export const Test = {
             input.focus();
             form?.formNode && fireEvent.submit(form.formNode);
             await waitFor(() => {
-                expect(input.value).toBe('54');
-                expect(canvas.getByRole('heading', { level: 2, name: 'Henri Rousseau' })).toBeInTheDocument();
+                expect(input.value).toBe('8');
+                expect(canvas.getByRole('heading', { level: 2, name: 'Manhattan' })).toBeInTheDocument();
             });
         });
 
@@ -70,7 +70,7 @@ export const Test = {
             form.formNode && (await fireEvent.submit(form.formNode));
             await waitFor(() => {
                 expect(input.value).toBe('1');
-                expect(canvas.getByRole('heading', { level: 2, name: 'Phidias' })).toBeInTheDocument();
+                expect(canvas.getByRole('heading', { level: 2, name: 'Greece' })).toBeInTheDocument();
             });
         });
 

@@ -1,98 +1,159 @@
 /**
- * @typedef {import('@arpadroid/lists').List} List
- * @typedef {import('../gallery/gallery.js').default} Gallery
- * @typedef {import('@arpadroid/resources').ListResource} ListResource
  * @typedef {import('./imageSlider.types').ImageSliderConfigType} ImageSliderConfigType
- * @typedef {import('../sliderItem/sliderItem.js').default} SliderItem
  * @typedef {import('../imageSlider/imageSlider.js').default} ImageSlider
- * @typedef {import('@storybook/web-components-vite').Meta} Meta
- * @typedef {import('@storybook/web-components-vite').StoryObj} StoryObj
- * @typedef {import('@storybook/web-components-vite').StoryContext} StoryContext
- * @typedef {import('@storybook/web-components-vite').Args} Args
- *
+ * @typedef {import('@storybook/web-components-vite').Meta<ImageSliderConfigType>} Meta
+ * @typedef {import('@storybook/web-components-vite').StoryObj<ImageSliderConfigType>} Story
  */
 
-// import artworks from '../../../node_modules/@arpadroid/lists/src/mockData/artworks.json';
 import { attrString } from '@arpadroid/tools';
-import GalleryStory from '../gallery/gallery.stories.js';
-import { expect, within } from 'storybook/test';
-import { initializeSlider } from './imageSlider.stories.util';
+import { expect } from 'storybook/test';
+import { playSetup } from '../gallery/gallery.stories.util.js';
+
 const html = String.raw;
 
 /** @type {Meta} */
 const ImageSliderStory = {
-    ...GalleryStory,
-    title: 'Gallery/Components/Image Slider'
-};
-
-/** @type {StoryObj} */
-export const Render = {
+    title: 'Gallery/Components/Image Slider',
+    component: 'image-slider',
     parameters: {
         layout: 'flexColumn'
     },
     args: {
-        // ...GalleryStory.args,
-        id: 'image-slider'
-        // title: 'Guernica by Pablo Picasso (1937)',
-        //image: '/assets/artworks/guernica.jpg'
+        id: 'image-slider',
+        contentPosition: 'top',
+        contentOverlay: true
     },
+    play: async ({ canvasElement }) => {
+        console.log('hui');
+        await playSetup(canvasElement, { galleryTag: 'image-slider', itemTag: 'slider-item' });
+    },
+    render: args => {
+        return html` <image-slider ${attrString(args)}> </image-slider> `;
+    }
+};
 
-    play: async (/** @type {StoryContext} */ { canvasElement, step, args }) => {
-        const { resource, slider } = await initializeSlider(args?.id?.toString() || '');
-        const canvas = within(canvasElement);
-        step('Renders the image slider', async () => {
-            expect(true).toBe(true);
-        });
+/** @type {Story} */
+export const Render = {
+    args: {
+        id: 'resource-driven-slider',
+        contentPosition: 'top',
+        contentOverlay: true,
+        contentTheme: 'light'
+    }
+};
+
+/** @type {Story} */
+export const HTMLDriven = {
+    parameters: {
+        layout: 'flexColumn'
     },
-    /**
-     * Renders the gallery.
-     * @param {Record<string, any>} args
-     * @returns {string}
-     */
+    args: {
+        id: 'html-driven-slider',
+        contentTheme: 'light'
+    },
+    play: async () => {},
     render: args => {
         return html`
             <image-slider ${attrString(args)}>
-                <!-- <slider-item
-                    id="gallery-item-1"
-                    title="Atenas"
-                    image="/api/image/convert?source=%2Fcmsx%2Fassets%2Fhqrvutmy_museovaquero_assets%2Fgallery%2Fimages%2F693.jpg&width=[width]&height=[height]&quality=[quality]"
+                <slider-item
+                    image="https://images.unsplash.com/25/black-white-city.jpg?fm=jpg&q=60&w=3500&auto=format&fit=crop"
+                    thumbnail="https://images.unsplash.com/25/black-white-city.jpg?fm=jpg&q=60&w=300&auto=format&fit=crop"
+                    title="Manhattan"
+                    content-overlay
+                    content-theme="light"
+                    content-position="left"
                 >
-                    <arpa-zone name="caption">
-                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec a diam lectus. Sed sit amet ipsum
-                        mauris. Maecenas congue ligula ac quam viverra nec consectetur ante hendrerit. Donec et mollis
-                        dolor. Praesent et justo. Praesent et diam eget libero egestas mattis sit amet vitae augue.
-                        Donec sodales sagittis magna.
-                    </arpa-zone>
+                    is the most densely populated borough of New York City, packing roughly
+                    <strong>75,000</strong> people per square mile into about <strong>23 square miles</strong> of land
                 </slider-item>
                 <slider-item
-                    id="gallery-item-2"
-                    title="Venecia. Vista de la laguna con la isla del cementerio, 1954"
-                    image="/api/image/convert?source=%2Fcmsx%2Fassets%2Fhqrvutmy_museovaquero_assets%2Fgallery%2Fimages%2F689.jpg&width=[width]&height=[height]&quality=[quality]"
+                    title="Greece (top, dark)"
+                    caption="Beauty begins where the eye stops asking for certainty."
+                    thumbnail="https://images.unsplash.com/5/greece-2.jpg?fm=jpg&q=60&w=300&auto=format&fit=crop"
+                    image="https://images.unsplash.com/5/greece-2.jpg?fm=jpg&q=60&w=3500&auto=format&fit=crop"
+                    content-theme="dark"
+                    content-position="left"
+                    content-align="start"
+                    content-overlay
+                ></slider-item>
+                <slider-item
+                    title="The Mountains"
+                    caption="Stillness is not the absence of movement, but the presence of attention."
+                    thumbnail="https://images.unsplash.com/8/nepal.jpg?fm=jpg&q=60&w=300&auto=format&fit=crop"
+                    image="https://images.unsplash.com/8/nepal.jpg?fm=jpg&q=60&w=3500&auto=format&fit=crop"
+                    content-position="left"
+                    content-theme="light"
+                    content-align="center"
+                    content-overlay
+                ></slider-item>
+                <slider-item
+                    title="The Sea"
+                    content-theme="light"
+                    content-overlay
+                    caption="Every horizon is a question the world chooses to leave open."
+                    thumbnail="https://images.unsplash.com/10/sea-shore.jpg?fm=jpg&q=60&w=300&auto=format&fit=crop"
+                    image="https://images.unsplash.com/10/sea-shore.jpg?fm=jpg&q=60&w=3500&auto=format&fit=crop"
+                ></slider-item>
+                <slider-item
+                    content-overlay
+                    title="Landscape"
+                    caption="Light reveals form, but shadow teaches depth."
+                    thumbnail="https://images.unsplash.com/12/gladiator.jpg?fm=jpg&q=60&w=300&auto=format&fit=crop"
+                    image="https://images.unsplash.com/12/gladiator.jpg?fm=jpg&q=60&w=3500&auto=format&fit=crop"
+                    content-theme="light"
+                ></slider-item>
+                <slider-item
+                    title="London"
+                    caption="A path becomes meaningful only when we decide to walk it."
+                    thumbnail="https://images.unsplash.com/13/unsplash_5243a2eb2bc02_1.JPG?fm=jpg&q=60&w=300&auto=format&fit=crop"
+                    image="https://images.unsplash.com/13/unsplash_5243a2eb2bc02_1.JPG?fm=jpg&q=60&w=3500&auto=format&fit=crop"
+                    content-theme="light"
+                    content-overlay
+                    content-position="top"
+                ></slider-item>
+                <slider-item
+                    image="https://images.unsplash.com/5/missionpeak.jpg?fm=jpg&q=60&w=3500&auto=format&fit=crop"
+                    thumbnail="https://images.unsplash.com/5/missionpeak.jpg?fm=jpg&q=60&w=300&auto=format&fit=crop"
+                    title="Desert"
+                    content-theme="light"
+                    content-overlay="false"
+                    content-position="left"
+                ></slider-item>
+
+                <slider-item
+                    image="https://images.unsplash.com/26/city-scape.jpg?fm=jpg&q=60&w=3500&auto=format&fit=crop"
+                    thumbnail="https://images.unsplash.com/26/city-scape.jpg?fm=jpg&q=60&w=300&auto=format&fit=crop"
+                    title="City Scape"
+                    content-theme="light"
+                    content-position="bottom"
+                ></slider-item>
+                <slider-item
+                    image="https://images.unsplash.com/31/8jLdwLg6TLKIQfJcZgDb_Freedom_5.jpg?fm=jpg&q=60&w=3500&auto=format&fit=crop"
+                    thumbnail="https://images.unsplash.com/31/8jLdwLg6TLKIQfJcZgDb_Freedom_5.jpg?fm=jpg&q=60&w=300&auto=format&fit=crop"
+                    title="Shanghai"
+                    content-theme="light"
+                    content-bg
+                    content-overlay="false"
+                    content-position="bottom"
                 >
-                    <arpa-zone name="caption">
-                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec a diam lectus. Sed sit amet ipsum
-                        mauris. Maecenas congue ligula ac quam viverra nec consectetur ante hendrerit. Donec et mollis
-                        dolor. Praesent et justo. Praesent et diam eget libero egestas mattis sit amet vitae augue.
-                        Donec sodales sagittis magna.
-                    </arpa-zone>
+                    Shanghai is home to the world’s largest metro network and more Art Deco architecture than any other
+                    city on earth
                 </slider-item>
-            </image-slider>
-            -->
             </image-slider>
         `;
     }
 };
 
-/** @type {StoryObj} */
+/** @type {Story} */
 export const Test = {
-    ...Render,
     args: {
         ...Render.args,
         id: 'image-slider-test'
     },
-    play: async ({ step, args }) => {
-        const { slider } = await initializeSlider(args.id || '');
-
+    play: async ({ step, canvasElement }) => {
+        await playSetup(canvasElement, { galleryTag: 'image-slider', itemTag: 'slider-item' });
+        const slider = /** @type {ImageSlider} */ (canvasElement.querySelector('image-slider'));
+        await slider.onRendered({ patient: true });
         await step('Renders the image preview button', async () => {
             expect(slider).toBeInTheDocument();
         });

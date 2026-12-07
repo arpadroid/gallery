@@ -28,14 +28,6 @@ class GallerySettings extends GalleryControl {
         const conf = {
             icon: 'settings',
             className: 'gallerySettings',
-            lblSettings: '{i18n:lblSettings}',
-            lblTop: this.i18nText('lblTop'),
-            lblLeft: this.i18nText('lblLeft'),
-            lblRight: this.i18nText('lblRight'),
-            lblBottom: this.i18nText('lblBottom'),
-            lblDefault: this.i18nText('lblDefault'),
-            lblOverlay: this.i18nText('lblOverlay'),
-            lblLayout: this.i18nText('lblLayout')
         };
         return mergeObjects(super.getDefaultConfig(), conf);
     }
@@ -198,7 +190,7 @@ class GallerySettings extends GalleryControl {
                                     class="gallerySettings__thumbnailsPosition"
                                     id="thumbnailsPosition"
                                     value="${thumbnailsPosition}"
-                                    label="{i18n:lblThumbnailsPosition}"
+                                    label="{lblThumbnailsPosition}"
                                     $on-change="{updateThumbnailsPosition}"
                                 >
                                     <select-option value="top" label="{lblTop}"></select-option>

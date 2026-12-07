@@ -32,6 +32,7 @@ gallery-thumbnail.galleryThumbnail {
     }
 
     arpa-image {
+        max-width: 10.9375rem;
         border: 0 solid var(--grey-50);
         opacity: 1;
         transition:
@@ -98,7 +99,6 @@ gallery-thumbnail.galleryThumbnail {
     &.galleryThumbnail--selected,
     button:focus,
     button:hover {
-        max-width: 100%;
         outline: none;
 
         img {

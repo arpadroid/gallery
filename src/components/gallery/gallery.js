@@ -29,7 +29,7 @@ class Gallery extends ListManager {
         this.on = dummyListener;
         this.off = dummyOff;
         observerMixin(this);
-        this.listResource?.on('items', this._onItemsUpdated);
+        this.listResource?.on('items', this._onItemsUpdated, this._unsubscribes);
     }
 
     hasHeaderControls() {

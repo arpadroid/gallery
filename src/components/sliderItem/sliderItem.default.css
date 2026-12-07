@@ -1,70 +1,84 @@
-slider-item {
-}
+slider-item.sliderItem {
+    --title-color: var(--grey-750);
+    --content-color: var(--grey-600);
 
-.sliderItem {
     width: 100%;
     min-width: 100%;
     height: 100%;
     min-height: 100%;
+    font-family: var(--font-helvetica);
 
     arpa-image.galleryItem__image {
-        --image-bg-color: var(--color-background);
-
         img {
             object-fit: cover;
         }
     }
-}
 
-.sliderItem__content {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    max-width: 45rem;
-
-    .galleryItem__caption {
-        position: relative;
-        right: 0;
-        left: 0;
-        max-width: 100%;
-
-        /* padding: 1rem 0; */
-        padding: 0.5rem 1rem;
-        font-size: 1.1rem;
-        font-weight: 400;
-        line-height: 2rem;
-        background-color: transparent;
+    .galleryItem__titleWrapper {
+        padding: 0;
         box-shadow: none;
     }
 
-    .listItem__title {
-        overflow: auto;
-        text-overflow: inherit;
-        font-size: 1.2rem;
-        font-weight: 800;
-        line-height: 1.8rem;
-        white-space: normal;
+    .galleryItem__title {
+        padding: 0;
+        font-size: clamp(2.2rem, 5vw, 4rem);
+        font-weight: 600;
+        color: var(--title-color);
     }
 
-    .galleryItem__caption {
-        padding: 0.75rem 1em;
-    }
-
-    .listItem__title.listItem__title {
-        padding: 0.5rem 1em;
+    .galleryItem__main {
+        display: flex;
+        flex-direction: row;
     }
 }
 
-.imageSlider[content-overlay] .sliderItem,
-.sliderItem[content-overlay] {
+.sliderItem__content {
+    max-width: 60rem;
+    font-size: clamp(1.125rem, 4.5vw, 2.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--content-color);
+}
+
+.sliderItem__body {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 2% 1.5rem;
+}
+
+/* Dark theme */
+.sliderItem[content-theme='dark'] {
     .sliderItem__content {
+        color: var(--grey-900);
+    }
+
+    .galleryItem__title {
+        color: var(--grey-900);
+    }
+}
+
+/* Light theme */
+.sliderItem[content-theme='light'] {
+    &:not([content-overlay]) {
+        .galleryItem__main {
+            background: var(--grey-850);
+        }
+    }
+
+    .sliderItem__content,
+    .galleryItem__title {
+        color: var(--grey-0);
+    }
+}
+
+/* - Content Overlay - */
+.sliderItem[content-overlay] {
+    .sliderItem__body {
         position: absolute;
+        top: 0;
         width: calc(100% - 2rem);
         margin: 1rem 1rem 0;
-
-        /* height: 100%; */
-
-        /* background-color: var(--overlay-95); */
     }
 
     .galleryItem__caption.galleryItem__caption,
@@ -72,22 +86,135 @@ slider-item {
         background: var(--overlay);
         border-radius: 0.25rem;
     }
+
+    &[content-position='right'] {
+        .sliderItem__body {
+            padding-left: 50%;
+        }
+    }
+
+    &[content-position='bottom'] .sliderItem__body {
+        top: auto;
+        bottom: 10%;
+    }
+
+    &[content-position='left'] {
+        .sliderItem__body {
+            padding-right: 50%;
+        }
+    }
 }
 
-.sliderItem[content-overlay][content-position='bottom'] .sliderItem__content {
-    top: auto;
-    bottom: 0;
+/* - No Content Overlay - */
+.sliderItem:not([content-overlay]) {
+    picture {
+        border-radius: 0;
+    }
+
+    &[content-position='top'] {
+        .galleryItem__main {
+            flex-direction: column-reverse;
+        }
+
+        .sliderItem__body {
+            padding: 2rem;
+        }
+    }
+
+    &[content-position='bottom'] {
+        .galleryItem__main {
+            flex-direction: column;
+        }
+
+        .sliderItem__body {
+            padding: 2rem 2rem 6rem;
+        }
+    }
+
+    &[content-position='left'] {
+        .galleryItem__main {
+            flex-direction: row-reverse;
+        }
+    }
+
+    &[content-position='left'],
+    &[content-position='right'] {
+        .sliderItem__body {
+            min-width: 33%;
+            max-width: 39%;
+            padding: 2.5rem;
+        }
+    }
 }
 
-.sliderItem[content-overlay][content-position='left'] .sliderItem__content {
-    top: 50%;
-    width: 50%;
-    transform: translateY(-50%);
+/* - Content alignment - */
+.sliderItem[content-position='top'][content-align='center'],
+.sliderItem[content-position='bottom'][content-align='center'] {
+    .galleryItem__title,
+    .sliderItem__content {
+        align-self: center;
+        text-align: center;
+    }
 }
 
-.sliderItem[content-overlay][content-position='right'] .sliderItem__content {
-    top: 50%;
-    right: 0;
-    width: 50%;
-    transform: translateY(-50%);
+.sliderItem[content-position='top'][content-align='end'],
+.sliderItem[content-position='bottom'][content-align='end'] {
+    .galleryItem__title,
+    .sliderItem__content {
+        align-self: flex-end;
+        text-align: right;
+    }
+}
+
+.sliderItem[content-position='left'][content-align='center'],
+.sliderItem[content-position='right'][content-align='center'] {
+    .sliderItem__body {
+        top: auto;
+        bottom: auto;
+        align-self: center;
+    }
+}
+
+.sliderItem[content-position='left'][content-align='end'],
+.sliderItem[content-position='right'][content-align='end'] {
+    .sliderItem__body {
+        top: auto;
+        bottom: auto;
+        align-self: flex-end;
+        margin-bottom: 6rem;
+    }
+}
+
+/* - Portrait - */
+@container image-slider (aspect-ratio < 1 / 1) {
+    .sliderItem:not([content-overlay]) {
+        &[content-position='left'],
+        &[content-position='right'] {
+            .sliderItem__body {
+                align-self: flex-start;
+                max-width: 100%;
+                padding-bottom: 6rem;
+            }
+
+            .galleryItem__main {
+                flex-direction: column;
+            }
+        }
+    }
+}
+
+@container image-slider (aspect-ratio < 1 / 1) {
+    .sliderItem[content-overlay] {
+        &[content-position='right'] {
+            .sliderItem__body {
+                padding-left: 0;
+            }
+        }
+
+        &[content-position='left'] {
+            .sliderItem__body {
+                padding-right: 0;
+            }
+        }
+    }
 }

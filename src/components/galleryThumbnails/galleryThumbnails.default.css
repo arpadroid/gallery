@@ -11,7 +11,6 @@
     max-height: var(--gallery-thumbnails-height);
     overflow: hidden;
     background: var(--color-background, #fff);
-    box-shadow: 0 -0.1875rem 0.25rem rgb(0 0 0 / 40%);
     opacity: 0;
     transition: var(--theme-transition);
 }
@@ -21,8 +20,10 @@
     flex: 1 1 auto;
     flex-direction: row;
     align-items: flex-start;
+    justify-content: center;
     max-width: 100%;
     max-height: 100%;
+    background: var(--grey-50);
 }
 
 .galleryThumbnails[position='left'],
@@ -73,14 +74,12 @@
 .galleryThumbnails[position='top'],
 .galleryThumbnails[position='bottom'] {
     .galleryThumbnails__mask {
-        --gallery-thumbnails-scrollbar-offset: 0.75rem;
+        --gallery-thumbnails-scrollbar-offset: 0rem;
 
-        padding-block-end: var(--gallery-thumbnails-scrollbar-offset);
         overflow: auto hidden;
         scrollbar-gutter: stable; /* reserve space so layout doesn't shift when it appears */
         overscroll-behavior-x: contain; /* don't chain scroll to the page / trigger back-swipe */
         scrollbar-color: transparent transparent;
-        scrollbar-color: var(--grey-100) transparent;
 
         /* Standard scrollbar styling (Chrome 121+, Firefox, Safari 18.2+) */
         scrollbar-width: thin;
@@ -99,7 +98,7 @@
         /* Only show the scrollbar when the user is interacting with the strip */
         &:hover,
         &:focus-within {
-            scrollbar-color: var(--grey-250) transparent;
+            scrollbar-color: var(--grey-600) transparent;
         }
 
         /* Touch devices have overlay scrollbars and swipe, so hide it */

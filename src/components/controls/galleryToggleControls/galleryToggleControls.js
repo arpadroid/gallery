@@ -19,8 +19,8 @@ class GalleryToggleControls extends GalleryControl {
             className: 'galleryToggleControls',
             icon: 'keyboard_double_arrow_down',
             openIcon: 'keyboard_double_arrow_up',
-            label: '{i18n:lblHideControls}',
-            openLabel: '{i18n:lblShowControls}'
+            label: '{lblHideControls}',
+            openLabel: '{lblShowControls}'
         };
     }
 

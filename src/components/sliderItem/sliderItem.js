@@ -20,11 +20,17 @@ class SliderItem extends GalleryItem {
             classNames: ['galleryItem', 'listItem', 'sliderItem', 'listItem--full'],
             defaultImageSize: 'full_screen',
             imageSize: 'full_screen',
-            contentOverlay: true,
-            defaultContentPosition: 'bottom',
-            defaultContentOverlay: false
+            contentOverlay: false
         };
         return mergeObjects(super.getDefaultConfig(), config);
+    }
+
+    async $preRender() {
+        await super.$canRender();
+        this.handlePropsWithFallback(['contentPosition', 'contentTheme', 'contentAlign'], this.list);
+        this.handleHasPropsWithFallback(['contentOverlay', 'contentBg'], this.list);
+
+        return true;
     }
 
     /**
@@ -32,33 +38,15 @@ class SliderItem extends GalleryItem {
      * @returns {string}
      */
     $renderTemplate() {
-        this.getContentOverlay() && this.setAttribute('content-overlay', '');
-        const contentPosition = this.getContentPosition();
-        contentPosition && this.setAttribute('content-position', contentPosition);
         return html`<arpa-node {wrapperAttr()}>
             {image}
-            <div class="sliderItem__content">
-                {titleContainer}{children}{caption} 
+            <div class="sliderItem__body">
+                <arpa-node name="titleWrapper" href="{titleLink}" tag="{getTitleTag()}">
+                    {titleIcon} {title}
+                </arpa-node>
+                <arpa-node name="content" class-name="sliderItem__content" is-content> {caption}{content} </arpa-node>
             </div>
         </arpa-node>`;
-    }
-
-    getContentOverlay() {
-        return (
-            this.payload?.contentOverlay ||
-            this.getProp('content-overlay') ||
-            this.list?.getProp('content-overlay') ||
-            this.getProp('default-content-overlay')
-        );
-    }
-
-    getContentPosition() {
-        return (
-            this.payload?.contentPosition ||
-            this.getProp('content-position') ||
-            this.list?.getProp('content-position') ||
-            this.getProp('default-content-position')
-        );
     }
 }
 

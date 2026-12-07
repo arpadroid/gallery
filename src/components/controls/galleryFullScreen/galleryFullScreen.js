@@ -7,8 +7,8 @@ class GalleryFullScreen extends GalleryControl {
         return mergeObjects(super.getDefaultConfig(), {
             className: 'galleryFullScreen',
             icon: 'fullscreen',
-            label: '{i18n:lblEnterFullScreen}',
-            labelText: '{i18n:lblToggleFullScreen}',
+            label: '{lblEnterFullScreen}',
+            labelText: '{lblToggleFullScreen}',
             tooltipPosition: 'top-left'
         });
     }

@@ -62,7 +62,7 @@ export const Test = {
             if (!button) throw new Error('Thumbnail button not found');
             await userEvent.click(button);
             await waitFor(() => {
-                expect(canvas.getByText('Leonardo da Vinci')).toBeVisible();
+                expect(canvas.getByText('Greece')).toBeVisible();
             });
         });
 

@@ -54,7 +54,7 @@ export const Test = {
 
         await step('Renders the gallery item', async () => {
             await waitFor(() => {
-                canvas.getByText('Phidias');
+                canvas.getByText('Greece');
             });
         });
     }

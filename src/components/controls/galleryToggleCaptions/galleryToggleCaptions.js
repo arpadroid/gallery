@@ -16,8 +16,8 @@ class GalleryToggleCaptions extends GalleryControl {
         return {
             icon: 'subtitles',
             iconOff: 'subtitles_off',
-            label: '{i18n:lblShowCaptions}',
-            labelOff: '{i18n:lblHideCaptions}',
+            label: '{lblShowCaptions}',
+            labelOff: '{lblHideCaptions}',
             toggleClass: 'gallery--captions-on',
             enabled: false
         };

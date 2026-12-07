@@ -1,3 +1,64 @@
-.imageSlider {
-    
+image-slider {
+    --gallery-controls-height: 1rem;
+    --controls-button-color: var(--grey-600);
+
+    width: 100%;
+    container: image-slider / size;
+
+    gallery-controls.arpaList__controls {
+        height: auto;
+        min-height: 0;
+        max-height: 3rem;
+        padding: 0;
+        background-color: var(--overlay-light);
+        background-color: transparent;
+        border: 0;
+        border-radius: 0.5rem;
+        box-shadow: none;
+        transition: background 0.3s ease;
+
+        button {
+            --button-color: var(--controls-button-color);
+            --button-color-active: var(--controls-button-color);
+            --button-color-hover: var(--controls-button-color);
+
+            .icon {
+                font-weight: 700;
+            }
+        }
+    }
+
+    .gallery__footer {
+        position: absolute;
+        inset: auto 1rem 1rem;
+        background: transparent;
+    }
+}
+
+/* - Content overlay - */
+image-slider:has(.arpaList__items slider-item[content-overlay]) {
+    --controls-button-color: var(--grey-0);
+}
+
+/* - No Content overlay - */
+.imageSlider:not(:has(slider-item[content-overlay])) {
+    &[content-position='top'] {
+        --controls-button-color: var(--grey-0);
+    }
+
+    &[content-position='right'] {
+        .arpaList__controls {
+            width: 100%;
+        }
+    }
+}
+
+/* - Dark theme - */
+image-slider:has(.arpaList__items slider-item[content-theme='dark']) {
+    --controls-button-color: var(--grey-900);
+}
+
+/* - Light theme - */
+image-slider:has(.arpaList__items slider-item[content-theme='light']) {
+    --controls-button-color: var(--grey-0);
 }

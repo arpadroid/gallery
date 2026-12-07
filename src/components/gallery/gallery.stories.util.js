@@ -12,7 +12,7 @@
 
 import { attrString } from '@arpadroid/tools';
 
-import wallpapers from '../../../node_modules/@arpadroid/lists/src/mockData/wallpapers.json';
+import wallpapers from '../../mockData/wallpapers.json';
 
 import { within } from 'storybook/test';
 
@@ -40,18 +40,20 @@ const html = String.raw;
  * @returns {Promise<void>}
  */
 export async function initializeList(id, payload = wallpapers) {
+
     const list = /** @type {Gallery | null} */ (document.getElementById(id));
     /** @type {ListResource | undefined} */
     const resource = list?.listResource;
     resource?.mapItem(item => {
         return {
             ...item,
+            title: item.title,
             image: item.imageURL,
-            thumbnail: item.imageURL,
+            thumbnail: item.thumbURL || item.imageURL,
             caption: item.description
         };
     });
-    resource?.setItems(payload);
+    resource?.setItems(payload.filter(item => item.thumbURL));
 }
 /**
  * Sets up the gallery for testing.
@@ -60,15 +62,14 @@ export async function initializeList(id, payload = wallpapers) {
  * @returns {Promise<{ canvas: any; galleryNode: any; galleryItem: any }>}
  */
 export async function playSetup(canvasElement, opt = {}) {
-    const { initList = true } = opt;
+    const { initList = true, galleryTag = 'arpa-gallery', itemTag = 'gallery-item' } = opt;
     const canvas = within(canvasElement);
     /** @type {Gallery | null} */
-    const galleryNode = document.querySelector('arpa-gallery');
+    const galleryNode = document.querySelector(galleryTag);
     galleryNode?.listResource?.pageFilter?.setValue(1);
-
     galleryNode && initList && (await initializeList(galleryNode?.id));
     /** @type {GalleryItem | null} */
-    const galleryItem = canvasElement.querySelector('gallery-item');
+    const galleryItem = canvasElement.querySelector(itemTag);
 
     return { canvas, galleryNode, galleryItem };
 }

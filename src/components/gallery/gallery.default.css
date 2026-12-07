@@ -6,6 +6,8 @@
     --gallery-vertical-clearance: calc(var(--gallery-thumbnails-height) + var(--gallery-controls-height));
     --gallery-header-height: 3.3rem;
     --gallery-padding: 1rem;
+    --gallery-bg-color: var(--grey-50);
+    --image-bg-color: var(--gallery-bg-color);
 }
 
 .gallery {
