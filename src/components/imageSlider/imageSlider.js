@@ -33,6 +33,14 @@ class ImageSlider extends Gallery {
         };
         return mergeObjects(super.getDefaultConfig(), config);
     }
+
+    async handleContent() {
+        /**
+         * Voiding because items are remounted creating a flicker on screen.
+         * These items are handled by the list resource.
+         */
+        return false;
+    }
 }
 
 defineCustomElement('image-slider', ImageSlider);

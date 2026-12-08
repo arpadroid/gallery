@@ -1,9 +1,12 @@
 import { GalleryConfigType } from '../gallery/gallery.types';
 
-export type ImageSliderConfigType = GalleryConfigType & {
+export type SlideConfigType = {
     contentOverlay?: boolean;
+    contentOverlayBg?: boolean;
     contentPosition?: 'top' | 'bottom' | 'left' | 'right';
-    contentTheme?: 'dark' | 'light';
     contentAlign?: 'start' | 'center' | 'end';
-    contentBg?: boolean;
+    contentTheme?: 'dark' | 'light';
+    contentWeight?: 'thin' | 'normal' | 'bold';
 };
+
+export type ImageSliderConfigType = GalleryConfigType & SlideConfigType;

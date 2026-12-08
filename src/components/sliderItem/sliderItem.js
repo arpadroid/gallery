@@ -26,9 +26,9 @@ class SliderItem extends GalleryItem {
     }
 
     async $preRender() {
-        await super.$canRender();
-        this.handlePropsWithFallback(['contentPosition', 'contentTheme', 'contentAlign'], this.list);
-        this.handleHasPropsWithFallback(['contentOverlay', 'contentBg'], this.list);
+        await super.$preRender();
+        this.handlePropsWithFallback(['contentPosition', 'contentTheme', 'contentAlign', 'contentWeight'], this.list);
+        this.handleHasPropsWithFallback(['contentOverlay', 'contentOverlayBg'], this.list);
 
         return true;
     }
@@ -41,10 +41,14 @@ class SliderItem extends GalleryItem {
         return html`<arpa-node {wrapperAttr()}>
             {image}
             <div class="sliderItem__body">
-                <arpa-node name="titleWrapper" href="{titleLink}" tag="{getTitleTag()}">
-                    {titleIcon} {title}
-                </arpa-node>
-                <arpa-node name="content" class-name="sliderItem__content" is-content> {caption}{content} </arpa-node>
+                <div class="sliderItem__body__content">
+                    <arpa-node name="titleWrapper" href="{titleLink}" tag="{getTitleTag()}">
+                        {titleIcon}{title}
+                    </arpa-node>
+                    <arpa-node name="content" class-name="sliderItem__content" is-content>
+                        {caption}{content}
+                    </arpa-node>
+                </div>
             </div>
         </arpa-node>`;
     }
