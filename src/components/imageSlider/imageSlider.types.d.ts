@@ -5,7 +5,7 @@ export type SlideConfigType = {
     contentOverlayBg?: boolean;
     contentPosition?: 'top' | 'bottom' | 'left' | 'right';
     contentAlign?: 'start' | 'center' | 'end';
-    contentTheme?: 'dark' | 'light';
+    contentTheme?: 'dark' | 'medium' | 'light';
     contentWeight?: 'thin' | 'normal' | 'bold';
 };
 

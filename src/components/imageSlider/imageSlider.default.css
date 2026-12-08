@@ -1,5 +1,5 @@
 image-slider {
-    --gallery-controls-height: 1rem;
+    --gallery-controls-height: 3rem;
     --controls-button-color: var(--grey-600);
 
     width: 100%;
@@ -7,8 +7,8 @@ image-slider {
 
     gallery-controls.arpaList__controls {
         height: auto;
-        min-height: 0;
-        max-height: 3rem;
+        min-height: var(--gallery-controls-height);
+        max-height: var(--gallery-controls-height);
         padding: 0;
         background-color: var(--overlay-light);
         background-color: transparent;

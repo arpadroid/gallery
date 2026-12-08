@@ -4,55 +4,55 @@
         "title": "Greece",
         "description": "Beauty begins where the eye stops asking for certainty.",
         "thumbURL": "https://images.unsplash.com/5/greece-2.jpg?fm=jpg&q=60&w=300&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
-        "imageURL": "https://images.unsplash.com/5/greece-2.jpg?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+        "imageURL": "https://images.unsplash.com/5/greece-2.jpg?fm=jpg&q=60&w=3500&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
     },
     {
         "id": 2,
         "title": "The Mountains",
         "description": "Stillness is not the absence of movement, but the presence of attention.",
-        "imageURL": "https://images.unsplash.com/8/nepal.jpg?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+        "imageURL": "https://images.unsplash.com/8/nepal.jpg?fm=jpg&q=60&w=3500&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
         "thumbURL": "https://images.unsplash.com/8/nepal.jpg?fm=jpg&q=60&w=300&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
     },
     {
         "id": 3,
         "title": "Wallpaper 570",
         "description": "Every horizon is a question the world chooses to leave open.",
-        "imageURL": "https://images.unsplash.com/10/sea-shore.jpg?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+        "imageURL": "https://images.unsplash.com/10/sea-shore.jpg?fm=jpg&q=60&w=3500&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
         "thumbURL": "https://images.unsplash.com/10/sea-shore.jpg?fm=jpg&q=60&w=300&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
     },
     {
         "id": 4,
         "title": "Wallpaper 571",
         "description": "Light reveals form, but shadow teaches depth.",
-        "imageURL": "https://images.unsplash.com/12/gladiator.jpg?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+        "imageURL": "https://images.unsplash.com/12/gladiator.jpg?fm=jpg&q=60&w=3500&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
         "thumbURL": "https://images.unsplash.com/12/gladiator.jpg?fm=jpg&q=60&w=300&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
     },
     {
         "id": 5,
         "title": "Wallpaper 572",
         "description": "A path becomes meaningful only when we decide to walk it.",
-        "imageURL": "https://images.unsplash.com/13/unsplash_5243a2eb2bc02_1.JPG?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+        "imageURL": "https://images.unsplash.com/13/unsplash_5243a2eb2bc02_1.JPG?fm=jpg&q=60&w=3500&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
         "thumbURL": "https://images.unsplash.com/13/unsplash_5243a2eb2bc02_1.JPG?fm=jpg&q=60&w=300&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
     },
     {
         "id": 6,
         "title": "Wallpaper 573",
         "description": "The present is brief, yet it holds every possibility.",
-        "imageURL": "https://images.unsplash.com/14/unsplash_5244800b1ebf4_1.JPG?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+        "imageURL": "https://images.unsplash.com/14/unsplash_5244800b1ebf4_1.JPG?fm=jpg&q=60&w=3500&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
         "thumbURL": "https://images.unsplash.com/14/unsplash_5244800b1ebf4_1.JPG?fm=jpg&q=60&w=300&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
     },
     {
         "id": 7,
         "title": "Rain in the city",
         "description": "Wonder is the mind admitting it has more to learn.",
-        "imageURL": "https://images.unsplash.com/18/trickle.JPG?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+        "imageURL": "https://images.unsplash.com/18/trickle.JPG?fm=jpg&q=60&w=3500&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
         "thumbURL": "https://images.unsplash.com/18/trickle.JPG?fm=jpg&q=60&w=300&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
     },
     {
         "id": 8,
         "title": "Manhattan",
         "description": "Order and mystery are not opposites; each makes the other visible.",
-        "imageURL": "https://images.unsplash.com/34/ddTzoX58Q153kjaitXl4_ny.jpg?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+        "imageURL": "https://images.unsplash.com/34/ddTzoX58Q153kjaitXl4_ny.jpg?fm=jpg&q=60&w=3500&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
         "thumbURL": "https://images.unsplash.com/34/ddTzoX58Q153kjaitXl4_ny.jpg?fm=jpg&q=60&w=300&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
     }
 ]

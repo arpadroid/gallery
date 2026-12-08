@@ -16,20 +16,14 @@ class GalleryControls extends ListControls {
         return true;
     }
 
-    /**
-     * Returns the list component.
-     * @returns {Gallery | null}
-     */
+    /** @returns {Gallery | null} */
     getList() {
         return /** @type {Gallery | null} */ (
             getArpaElementMatch(this, el => ['ARPA-GALLERY', 'IMAGE-SLIDER'].includes(el.tagName))
         );
     }
 
-    /**
-     * Returns default config.
-     * @returns {ListControlsConfigType}
-     */
+    /** @returns {ListControlsConfigType} */
     getDefaultConfig() {
         this.list = this.getList();
         return mergeObjects(super.getDefaultConfig(), {
@@ -37,8 +31,12 @@ class GalleryControls extends ListControls {
         });
     }
 
-    renderFilters() {
-        return html`<list-filters></list-filters>`;
+    hasItems() {
+        return Boolean(this.listResource?.hasItems());
+    }
+
+    renderDots() {
+        return html`<arpa-node name="dots" tag="gallery-dots" can-render="hasItems()"></arpa-node>`;
     }
 }
 

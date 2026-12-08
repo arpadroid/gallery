@@ -4,7 +4,7 @@
  * @typedef {import('../../galleryThumbnail/galleryThumbnail').default} GalleryThumbnail
  * @typedef {import('@arpadroid/resources').ListResourceItemType} ListResourceItemType
  */
-import { attrString, defineCustomElement } from '@arpadroid/tools';
+import { attrString, defineCustomElement, $attr } from '@arpadroid/tools';
 import GalleryControl from '../../galleryControl/galleryControl';
 import { Tooltip } from '@arpadroid/ui';
 
@@ -24,88 +24,19 @@ class GalleryDots extends GalleryControl {
      */
     getDefaultConfig() {
         this.i18nKey = 'gallery.galleryDots';
-        this.bind('onTargetUpdate', '_onThumbnailLoaded', '_onThumbnailError');
+        this.bind('onTargetUpdate', '_onThumbnailLoaded', '_onThumbnailError', 'onSlideChange');
         return {
             className: 'galleryDots',
-            ariaLabel: undefined
+            ariaLabel: undefined,
+            hasTooltip: false
         };
     }
 
-    $renderTemplate() {
-        return html`<arpa-pager
-            id="${this.id}-listPager"
-            has-arrow-controls="false"
-            class="arpaList__pager"
-            max-nodes="1000"
-            total-pages="${this.gallery?.listResource?.getTotalPages()}"
-            current-page="${this.gallery?.listResource?.getCurrentPage()}"
-            url-param="${this.gallery?.getParamName('page')}"
-        ></arpa-pager>`;
-    }
     $initialize() {
         super.$initialize();
-        this.pageFilter = this.gallery?.listResource?.getFilter('page');
-        this.classList.add('galleryDots');
-        this._container = this.querySelector('.galleryDots__container');
-        if (!this._container) {
-            this._container = document.createElement('div');
-            this._container.classList.add('galleryDots__container');
-            this.appendChild(this._container);
-        }
+        this.pageFilter = this.resource?.getFilter('page');
+        this.pageFilter?.on('change', this.onSlideChange);
     }
-
-    async $initializeNodes() {
-        await super.$initializeNodes();
-        /** @type {Pager | null} */
-        this.pager = this.querySelector('arpa-pager');
-
-        this.pager?.promise?.then(() => {
-            requestAnimationFrame(() => {
-                this._initializeTooltip();
-            });
-        });
-        this.gallery?._initializePager();
-        await this.pager?.promise;
-        await this.gallery?.promise;
-        // this.gallery?.listResource?.pageFilter?.on('value', this._onItemChanged);
-
-        return true;
-    }
-
-    /**
-     * @todo The PagerItem component was removed, need to refactor this component
-     * to work with the new pager structure. The code below uses pager nodes.
-     */
-
-    // /**
-    //  * Handles when the page filter changes.
-    //  * @param {string} pageNumber - The new page number.
-    //  */
-    // _onItemChanged(pageNumber) {
-    //     const pagerItem = this.pager?.getItemByPage(pageNumber);
-    //     pagerItem?.scrollIntoView({ behavior: 'smooth', inline: 'nearest' });
-    // }
-
-    async _initializeTooltip() {
-        if (this.tooltip) {
-            await this.gallery?.promise;
-            this.pager?.nodes.items && this.tooltip.setHandler(this.pager?.nodes.items);
-            return;
-        }
-
-        this.tooltip = new Tooltip({
-            content: 'Thumbnails tooltip',
-            className: 'galleryDots__tooltip',
-            handler: /** @type {HTMLElement} */ (this.pager?.nodes.items),
-            position: 'cursor',
-            hasCursorPosition: true,
-            onMouseTargetUpdate: this.onTargetUpdate
-        });
-        await this.gallery?.promise;
-        this.gallery?.appendChild(this.tooltip);
-    }
-
-    // #endregion Initialization
 
     ////////////////////
     // #region Get
@@ -117,7 +48,7 @@ class GalleryDots extends GalleryControl {
      * @returns {string}
      */
     getThumbTitle(payload) {
-        return (payload?.title && `${this.prevItemNumber}. ${payload.title}`) || '';
+        return (payload?.title && payload.title) || '';
     }
 
     /**
@@ -145,20 +76,100 @@ class GalleryDots extends GalleryControl {
 
     // #endregion Get
 
+    ///////////////////
+    // #region Render
+    ///////////////////
+
+    $renderTemplate() {
+        const totalPages = Number(this.resource?.getTotalPages());
+        const currentPage = Number(this.resource?.getCurrentPage());
+        let items = '';
+        for (let i = 1; i <= totalPages; i++) {
+            items += html`<button
+                class="galleryDots__dot"
+                data-page="${i}"
+                aria-label="Slide ${i}"
+                on-click="{onDotClick}"
+                ${$attr({ isSelected: i === currentPage })}
+            ></button>`;
+        }
+        return html`${items}`;
+    }
+
+    async $initializeNodes() {
+        await super.$initializeNodes();
+        this._initializeTooltip();
+        return true;
+    }
+
+    // #endregion Render
+
     ////////////////////
     // #region Lifecycle
     ////////////////////
 
-    async $onComplete() {
-        window.requestAnimationFrame(() => this._initializeTooltip());
-        return true;
+    /** @param {MouseEvent} event */
+    onDotClick(event) {
+        const button = /** @type {HTMLButtonElement} */ (event.target);
+        const page = Number(button?.dataset?.page);
+        if (page) {
+            this.resource?.goToPage(page);
+        }
+    }
+
+    /** @param {number} page */
+    onSlideChange(page) {
+        this.querySelectorAll('[is-selected]').forEach(el => el.removeAttribute('is-selected'));
+        this.querySelector(`[data-page="${page}"]`)?.setAttribute('is-selected', '');
     }
 
     // #endregion Lifecycle
 
-    ///////////////////////////
-    // #region Event Handlers
-    ///////////////////////////
+    ///////////////////////////////
+    // #region Thumbnail Tooltip
+    //////////////////////////////
+
+    async _initializeTooltip() {
+        if (!this.hasProp('hasTooltip')) return;
+        if (this.tooltip) {
+            this.tooltip.setHandler(this);
+            return;
+        }
+        this.tooltip = new Tooltip({
+            content: 'Thumbnails tooltip',
+            classNames: ['galleryDots__tooltip'],
+            handler: this,
+            position: 'cursor',
+            hasCursorPosition: true,
+            onMouseTargetUpdate: this.onTargetUpdate
+        });
+        this.gallery?.appendChild(this.tooltip);
+    }
+
+    /**
+     * Creates a thumbnail for the tooltip.
+     * @param {ListResourceItemType | undefined} payload - The payload containing the item data.
+     * @returns {void}
+     * @throws {Error} If the payload is invalid.
+     */
+    createThumbnail(payload = this.thumbnailPayload) {
+        if (!payload?.id) {
+            throw new Error('Payload is required to create a thumbnail');
+        }
+        this.tooltip?.setContent(
+            html`<gallery-thumbnail
+                ${attrString({
+                    imagePosition: payload?.imagePosition,
+                    itemId: payload?.id,
+                    title: this.getThumbTitle(payload),
+                    hasTitle: true,
+                    hasImageThumbnail: false,
+                    image: payload?.image,
+                    imageSize: 'small'
+                })}
+            ></gallery-thumbnail>`
+        );
+    }
 
     /**
      * Handles the target update event for the tooltip.
@@ -184,35 +195,11 @@ class GalleryDots extends GalleryControl {
         }
     }
 
-    /**
-     * Creates a thumbnail for the tooltip.
-     * @param {ListResourceItemType | undefined} payload - The payload containing the item data.
-     * @returns {void}
-     * @throws {Error} If the payload is invalid.
-     */
-    createThumbnail(payload = this.thumbnailPayload) {
-        if (!payload?.id) {
-            throw new Error('Payload is required to create a thumbnail');
-        }
-        this.tooltip?.setContent(
-            html`<gallery-thumbnail
-                ${attrString({
-                    imagePosition: payload?.imagePosition,
-                    itemId: payload?.id,
-                    title: this.getThumbTitle(payload),
-                    hasTitle: 'true',
-                    hasImageThumbnail: 'true',
-                    image: payload?.image,
-                    imageSize: 'small'
-                })}
-            ></gallery-thumbnail>`
-        );
-    }
-
     thumbnailLoadStartTime = 0;
+    /** @type {ReturnType<typeof setTimeout> | null} */
+    thumbnailTimeout = null;
 
     /**
-     * Updates the thumbnail with new content.
      * @param {ListResourceItemType | undefined} payload - The payload containing the new content.
      * @returns {void}
      * @throws {Error} If the payload is invalid.
@@ -231,14 +218,21 @@ class GalleryDots extends GalleryControl {
         imageComponent.style.opacity = '0';
 
         const image = payload?.image;
-        this._updateThumbnailTitle();
-        setTimeout(() => {
+
+        const title = payload && this.getThumbTitle(payload);
+        title && this.thumbnail?.setProp('title', title);
+        if (this.thumbnailTimeout) {
+            clearTimeout(this.thumbnailTimeout);
+            this.thumbnailTimeout = null;
+        }
+
+        this.thumbnailTimeout = setTimeout(() => {
             imageComponent?.on('load', this._onThumbnailLoaded);
             imageComponent?.on('error', this._onThumbnailError);
             const errThumb = this.i18nText('errLoadThumbnail');
             imageComponent?.addConfig({ errLoad: errThumb });
             image && this.thumbnail?.setImage(image);
-        }, 50);
+        }, 200);
     }
 
     /**
@@ -258,10 +252,8 @@ class GalleryDots extends GalleryControl {
      * @param {ListResourceItemType | undefined} _thumbPayload - The payload containing the thumbnail data.
      */
     _onThumbnailLoaded(_payload = {}, _thumbPayload = this.thumbnailPayload) {
-        let timeout = 100;
-        const loadTime = Math.round(performance.now() - this.thumbnailLoadStartTime);
-        if (loadTime < timeout) {
-            timeout -= loadTime;
+        if (this.thumbnail?.image) {
+            this.thumbnail.image.style.opacity = '0';
         }
         requestAnimationFrame(() => {
             const imageComponent = this.thumbnail?.image;
@@ -270,16 +262,7 @@ class GalleryDots extends GalleryControl {
         });
     }
 
-    /**
-     * Updates the title of the thumbnail.
-     * @param {ListResourceItemType | undefined} payload - The payload containing the item data.
-     */
-    _updateThumbnailTitle(payload = this.thumbnailPayload) {
-        const title = payload && this.getThumbTitle(payload);
-        title && this.thumbnail?.setProp('title', title);
-    }
-
-    // #endregion Event Handlers
+    // #endregion Thumbnail Tooltip
 }
 
 export default GalleryDots;

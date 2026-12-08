@@ -46,7 +46,7 @@ class GalleryInput extends GalleryControl {
 
     async $initializeNodes() {
         await super.$initializeNodes();
-        this.resource?.pageFilter?.on('value', this._onPageFilterChange);
+        this.resource?.pageFilter?.on('change', this._onPageFilterChange);
         this.resource?.on('items', this._onItemsChange);
 
         /** @type {FormComponent | null} */

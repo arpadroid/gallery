@@ -3,9 +3,11 @@ gallery-thumbnail.galleryThumbnail {
     display: none;
     flex: 0 0 auto;
     width: auto;
+    max-width: 10rem;
     height: 100%;
+    overflow: hidden;
     opacity: 1;
-    transition: opacity 0.2s var(--easeInQuad);
+    transition: opacity 1s;
 
     @starting-style {
         opacity: 0;
@@ -32,7 +34,7 @@ gallery-thumbnail.galleryThumbnail {
     }
 
     arpa-image {
-        max-width: 10.9375rem;
+        /* max-width: 8rem; */
         border: 0 solid var(--grey-50);
         opacity: 1;
         transition:
@@ -47,8 +49,9 @@ gallery-thumbnail.galleryThumbnail {
     img {
         position: relative;
         width: auto;
+        min-width: 6rem;
         max-height: var(--gallery-thumbnails-height);
-        object-fit: contain;
+        object-fit: cover;
         border-radius: 0;
         transform: scale(1.1);
         transition:

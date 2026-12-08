@@ -1,118 +1,108 @@
-:root {
-    --galleryDot-thumbnail-width: 8.75rem;
-}
+gallery-dots {
+    --dot-size: 1.25rem;
+    --dot-color: rgb(255 255 255 / 45%);
+    --dot-color-selected: rgb(255 255 255 / 80%);
 
-.galleryDots {
     display: flex;
     flex: 1 1 auto;
-    gap: 0.5rem;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+    align-items: center;
+    align-self: flex-end;
+    justify-content: center;
+    min-width: 0;
     max-width: fit-content;
-    overflow: auto hidden;
+    height: 100%;
+    min-height: var(--gallery-controls-height);
+    margin-right: auto;
+    margin-left: auto;
     white-space: nowrap;
+}
 
-    .pager {
-        width: auto;
-        padding: 0;
+.galleryDots__dot {
+    position: relative;
+    width: var(--dot-size);
+    height: var(--dot-size);
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    box-shadow: none;
+
+    &::before {
+        position: absolute;
+        inset: 0.25rem;
+        content: '';
+        background: var(--dot-color);
+        border-radius: 50%;
+        transition:
+            background 0.2s,
+            transform 0.2s;
     }
 
-    .pager__items {
-        flex-wrap: nowrap;
-        gap: 1rem;
-        max-width: 100%;
-        padding: 0.25rem;
-        overflow: hidden;
+    &[is-selected]::before,
+    &:focus::before,
+    &:hover::before {
+        background: var(--dot-color-selected);
+    }
+
+    &:focus {
+        outline: 0.125rem solid var(--dot-color);
     }
 }
 
-.galleryDots::-webkit-scrollbar {
-    display: none !important;
-}
+.galleryDots__tooltip {
+    --tooltip-width: 12rem;
 
-.galleryDots__tooltip.galleryDots__tooltip {
-    .tooltip__button.tooltip__button {
-        gap: 0;
-    }
-
-    .galleryThumbnail.galleryThumbnail {
-        width: var(--galleryDot-thumbnail-width);
-        transition: opacity 0.1s ease;
-
-        .listItem__main {
-            flex-direction: column;
-            overflow: hidden;
-        }
-
-        .listItem__title {
-            display: block;
-            width: 100%;
-            max-width: 100%;
-            padding: 0.25rem 0.5rem 0.5rem;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            font-size: 0.75rem;
-            font-weight: 600;
-            white-space: nowrap;
-        }
-
-        &:has(.image--error) {
-            display: flex;
-            opacity: 1;
-
-            @starting-style {
-                opacity: 1;
-            }
-        }
-
-        .image__thumbnail {
-            display: none;
-
-            .tooltip__content {
-                bottom: 0;
-                width: 6.25rem;
-                text-align: center;
-                border: none;
-                box-shadow: none;
-
-                &::before {
-                    content: '';
-                    border: none !important;
-                }
-            }
-        }
-
-        .image--error.image--error {
-            img {
-                opacity: 0;
-            }
-
-            .image__thumbnail {
-                display: block;
-            }
-        }
-    }
+    background: transparent;
 
     .tooltip__content {
-        display: flex;
-        flex-direction: column;
         padding: 0;
-        border-color: var(--grey-100);
-        border-width: 1px;
-        opacity: 1;
-        transition: opacity 0.2s ease;
+        overflow: hidden;
+        background-color: transparent;
+        border: none;
+        border-radius: 0;
+        box-shadow: 0 0 1rem 0.25rem rgb(0 0 0 / 50%);
 
-        @starting-style {
-            opacity: 0;
+        &::before,
+        &::after {
+            display: none;
         }
+    }
+
+    .galleryThumbnail__title {
+        position: absolute;
+        bottom: 0;
+        z-index: 2;
+        width: 100%;
+        padding: 0.75rem;
+        padding-top: 2rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 1rem;
+        color: white;
+        white-space: nowrap;
+        background: linear-gradient(to top, rgb(0 0 0 / 80%), transparent);
     }
 
     arpa-image {
-        overflow: hidden;
-        border-radius: 0.25rem 0.25rem 0 0;
+        position: absolute;
+        inset: 0;
+        background: transparent;
     }
 
-    img {
-        width: var(--galleryDot-thumbnail-width);
-        aspect-ratio: 16/9;
-        object-fit: cover;
+    gallery-thumbnail {
+        width: var(--tooltip-width);
+        max-width: var(--tooltip-width);
+        height: auto;
+        max-height: 100%;
+        aspect-ratio: 16 / 9;
+
+        img {
+            width: 100%;
+            max-width: 100%;
+            height: 100%;
+            max-height: 100%;
+        }
     }
 }

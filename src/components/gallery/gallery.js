@@ -167,6 +167,21 @@ class Gallery extends ListManager {
         return this.querySelector(itemTag);
     }
 
+    /**
+     * @param {import('@arpadroid/lists').ListItemConfigType[]} items
+     * @param {{ hasItemsTransition?: boolean; useBatcher?: boolean }} options
+     */
+    async onResourceSetItems(items = [], options = {}) {
+        super.onResourceSetItems?.(items, options);
+        this.onRendered({ patient: true }).then(() => {
+            const controls = this.controls?.getControls();
+            const components = this.controls?.getComponents();
+            if (components?.length !== controls?.length) {
+                this.controls?.reRender?.();
+            }
+        });
+    }
+
     // #endregion Get
 
     //////////////////////////////

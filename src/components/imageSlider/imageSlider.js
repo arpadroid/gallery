@@ -21,14 +21,7 @@ class ImageSlider extends Gallery {
             itemComponent: SliderItem,
             contentPosition: 'top',
             contentTheme: 'light',
-            controls: [
-                'play',
-                /** @todo Fix dots component. */
-                //'dots',
-                'spacer',
-                'previous',
-                'next'
-            ],
+            controls: ['play', 'dots', 'previous', 'next'],
             maxPagerNodes: 13
         };
         return mergeObjects(super.getDefaultConfig(), config);

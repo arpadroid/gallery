@@ -48,6 +48,11 @@ class GalleryControl extends ArpaElement {
         return super.getDefaultConfig(config);
     }
 
+    $initialize() {
+        super.$initialize();
+        this.initializeGallery();
+    }
+
     getAriaLabel() {
         return this.resolveAriaLabel(this.getProp('label') || '');
     }

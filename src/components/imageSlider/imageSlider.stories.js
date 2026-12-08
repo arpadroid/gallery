@@ -38,7 +38,9 @@ export const Render = {
         id: 'resource-driven-slider',
         contentPosition: 'top',
         contentOverlay: true,
-        contentTheme: 'light'
+        contentOverlayBg: true,
+        contentTheme: 'dark',
+        contentPosition: 'bottom'
     }
 };
 
@@ -62,7 +64,7 @@ export const HTMLDriven = {
                     content-overlay
                     content-theme="light"
                     content-position="bottom"
-                    content-bg
+                    content-overlay-bg
                 >
                     is the most densely populated borough of New York City, packing roughly
                     <strong>75,000</strong> people per square mile into about <strong>23 square miles</strong> of land
@@ -79,7 +81,7 @@ export const HTMLDriven = {
                     content-overlay
                 ></slider-item>
                 <slider-item
-                    title="The Mountains"
+                    title="The Mountains of the Himalayas"
                     caption="Stillness is not the absence of movement, but the presence of attention."
                     thumbnail="https://images.unsplash.com/8/nepal.jpg?fm=jpg&q=60&w=300&auto=format&fit=crop"
                     image="https://images.unsplash.com/8/nepal.jpg?fm=jpg&q=60&w=3500&auto=format&fit=crop"
@@ -93,7 +95,7 @@ export const HTMLDriven = {
                     content-theme="light"
                     content-position="bottom"
                     content-overlay
-                    content-bg
+                    content-overlay-bg
                     caption="Every horizon is a question the world chooses to leave open."
                     thumbnail="https://images.unsplash.com/10/sea-shore.jpg?fm=jpg&q=60&w=300&auto=format&fit=crop"
                     image="https://images.unsplash.com/10/sea-shore.jpg?fm=jpg&q=60&w=3500&auto=format&fit=crop"
@@ -123,7 +125,6 @@ export const HTMLDriven = {
                     image="https://images.unsplash.com/5/missionpeak.jpg?fm=jpg&q=60&w=3500&auto=format&fit=crop"
                     thumbnail="https://images.unsplash.com/5/missionpeak.jpg?fm=jpg&q=60&w=300&auto=format&fit=crop"
                     content-theme="light"
-                    content-overlay="false"
                     content-position="left"
                 ></slider-item>
 
@@ -140,8 +141,7 @@ export const HTMLDriven = {
                     image="https://images.unsplash.com/31/8jLdwLg6TLKIQfJcZgDb_Freedom_5.jpg?fm=jpg&q=60&w=3500&auto=format&fit=crop"
                     thumbnail="https://images.unsplash.com/31/8jLdwLg6TLKIQfJcZgDb_Freedom_5.jpg?fm=jpg&q=60&w=300&auto=format&fit=crop"
                     content-theme="light"
-                    content-bg
-                    content-overlay="false"
+                    content-overlay-bg
                     content-position="bottom"
                 >
                     Shanghai is home to the world’s largest metro network and more Art Deco architecture than any other
