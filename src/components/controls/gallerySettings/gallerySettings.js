@@ -36,7 +36,7 @@ class GallerySettings extends GalleryControl {
         await super.$initializeProperties();
         /** @type {Gallery | null} */
         this.gallery = this.closest('.arpaList, .gallery');
-        /** @type {ListResource} */
+        /** @type {ListResource | undefined} */
         this.galleryResource = this.gallery?.listResource;
         this._initializeSettings();
 

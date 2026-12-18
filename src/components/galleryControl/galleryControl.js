@@ -99,10 +99,9 @@ class GalleryControl extends ArpaElement {
     }
 
     initializeGallery() {
-        if (this.gallery) return;
         /** @type {Gallery | null} */
         this.gallery = this.getGallery();
-        /** @type {ListResource} */
+        /** @type {ListResource | undefined} */
         this.resource = this.gallery?.listResource;
     }
 

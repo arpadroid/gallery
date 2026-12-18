@@ -22,7 +22,7 @@ class GalleryDragControl extends ArpaElement {
      */
     getDefaultConfig() {
         this.gallery = /** @type {Gallery | null} */ (this.closest('.gallery'));
-        /** @type {ListResource} */
+        /** @type {ListResource | undefined} */
         this.resource = this.gallery?.listResource;
         /** @type {GalleryDragConfigType} */
         const config = {

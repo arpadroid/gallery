@@ -10,6 +10,9 @@ import { Tooltip } from '@arpadroid/ui';
 
 const html = String.raw;
 class GalleryDots extends GalleryControl {
+    /** @type {Tooltip | null} */
+    tooltip = this.tooltip || null;
+
     //////////////////////////////
     // #region Initialization
     //////////////////////////////

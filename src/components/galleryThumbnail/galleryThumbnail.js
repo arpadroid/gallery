@@ -18,7 +18,7 @@ class GalleryThumbnail extends ListItem {
         this.gallery = /** @type {Gallery | null} */ (
             getArpaElementMatch(this, el => el.classList.contains('gallery'))
         );
-        /** @type {ListResource} */
+        /** @type {ListResource | undefined} */
         this.galleryResource = this.gallery?.listResource;
         this.resourceItem = this.getGalleryItem();
         /** @type {GalleryItem | undefined} */

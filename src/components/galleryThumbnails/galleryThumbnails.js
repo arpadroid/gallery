@@ -56,7 +56,7 @@ class GalleryThumbnails extends List {
 
     $renderTemplate() {
         this.gallery = /** @type {Gallery | null} */ (this.closest('.gallery'));
-        /** @type {ListResource | null} */
+        /** @type {ListResource | undefined} */
         this.resource = this.gallery?.listResource;
         const thumbnails = /** @type {unknown[]} */ (this.getThumbnailsPayload());
         return html`
@@ -230,7 +230,7 @@ class GalleryThumbnails extends List {
     }
 
     async _initializeTooltip() {
-        const tooltip = this.tooltip || this.createTooltip();
+        const tooltip = this.createTooltip();
         this.tooltip = tooltip;
         await this.gallery?.promise;
         const thumbnailControl = /** @type {GalleryThumbnailControl | null | undefined} */ (
