@@ -24,7 +24,6 @@ const ImageSliderStory = {
         contentOverlay: true
     },
     play: async ({ canvasElement }) => {
-        console.log('hui');
         await playSetup(canvasElement, { galleryTag: 'image-slider', itemTag: 'slider-item' });
     },
     render: args => {
