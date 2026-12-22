@@ -34,7 +34,7 @@ class GalleryToggleCaptions extends GalleryControl {
     }
 
     async updateCaptions(on = this.hasCaptions(), isInitial = false) {
-        await this.buttonComponent?.onRendered();
+        await this.buttonComponent?.onRendered?.();
         if (!on) {
             this.gallery?.classList.remove(this.getProp('toggleClass'));
             this.buttonComponent?.setIcon(this.getProp('icon'));
