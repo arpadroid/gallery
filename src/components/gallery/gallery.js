@@ -18,6 +18,10 @@ class Gallery extends ListManager {
 
     /** @type {GalleryConfigType} */
     _config = this._config;
+    /** @type {ReturnType<typeof setTimeout>|undefined} */
+    activeTimeout;
+    /** @type {ReturnType<typeof setTimeout>|undefined} */
+    playTimeout;
     /**
      * Creates a new gallery component.
      * @param {GalleryConfigType} config
