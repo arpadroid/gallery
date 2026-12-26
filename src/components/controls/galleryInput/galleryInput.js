@@ -33,7 +33,14 @@ class GalleryInput extends GalleryControl {
     }
 
     $renderTemplate() {
-        return html`<arpa-node name="form" tag="arpa-form" id="{getId()}" variant="mini" class="galleryInput__form">
+        return html`<arpa-node
+            name="form"
+            tag="arpa-form"
+            id="{getId()}"
+            variant="mini"
+            class="galleryInput__form"
+            $on-submit="{_onSubmit}"
+        >
             <number-field id="page" icon=" " variant="compact" value="1" min="1" max="{getTotalPages()}" enforce-value>
                 <arpa-zone name="inputWrapper">
                     <arpa-tooltip handler="#{getId()}-page" position="top">
@@ -51,7 +58,6 @@ class GalleryInput extends GalleryControl {
 
         /** @type {FormComponent | null} */
         this.form = this.querySelector('arpa-form'); // @ts-ignore
-        this.form?.onSubmit(this._onSubmit);
         this.inputField = /** @type {NumberField | null} */ (this.form?.querySelector('number-field'));
         this.inputField?.promise.then(async () => {
             await new Promise(resolve => setTimeout(resolve, 0));
