@@ -25,12 +25,15 @@ class GalleryDarkMode extends GalleryControl {
         const styleNode = /** @type {HTMLLinkElement | null} */ (document.getElementById('dark-styles'));
         if (styleNode?.disabled) {
             styleNode.removeAttribute('disabled');
-            this.buttonComponent?.setIcon(this.getProp('icon-light'));
+
+            this.buttonComponent?.setIcon?.(this.getProp('icon-light'));
             this.buttonComponent?.setTooltip(this.getProp('label-light'));
         } else {
             styleNode && (styleNode.disabled = true);
-            this.buttonComponent?.setIcon(this.getProp('icon'));
-            this.buttonComponent?.setTooltip(this.getProp('label'));
+            if (this.buttonComponent) {
+                this.buttonComponent?.setIcon?.(this.getProp('icon'));
+                this.buttonComponent?.setTooltip?.(this.getProp('label'));
+            }
         }
     }
 }

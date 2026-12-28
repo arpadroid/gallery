@@ -37,12 +37,12 @@ class GalleryToggleCaptions extends GalleryControl {
         await this.buttonComponent?.onRendered?.();
         if (!on) {
             this.gallery?.classList.remove(this.getProp('toggleClass'));
-            this.buttonComponent?.setIcon(this.getProp('icon'));
-            !isInitial && this.buttonComponent?.setTooltip(this.getProp('label'));
+            this.buttonComponent?.setIcon?.(this.getProp('icon'));
+            !isInitial && this.buttonComponent?.setTooltip?.(this.getProp('label'));
         } else {
             this.gallery?.classList.add(this.getProp('toggleClass'));
-            this.buttonComponent?.setIcon(this.getProp('icon'));
-            !isInitial && this.buttonComponent?.setTooltip(this.getProp('labelOff'));
+            this.buttonComponent?.setIcon?.(this.getProp('icon'));
+            !isInitial && this.buttonComponent?.setTooltip?.(this.getProp('labelOff'));
         }
     }
 

@@ -77,6 +77,7 @@
         "@arpadroid/i18n": "^1.1.0",
         "@arpadroid/list-manager": "^1.1.0",
         "@arpadroid/lists": "^1.1.0",
+        "@arpadroid/messages": "^1.1.0",
         "@arpadroid/module": "file:../module",
         "@arpadroid/navigation": "^1.1.0",
         "@arpadroid/resources": "^1.1.0",
@@ -85,6 +86,7 @@
         "@arpadroid/tools": "^1.1.0",
         "@arpadroid/tools-iso": "^1.1.0",
         "@arpadroid/ui": "^1.1.0",
+        "@babel/core": "^8.1.9",
         "@babel/preset-env": "^8.1.5"
     },
     "peerDependencies": {
@@ -93,6 +95,7 @@
         "@arpadroid/i18n": "^1.1.0",
         "@arpadroid/list-manager": "^1.1.0",
         "@arpadroid/lists": "^1.1.0",
+        "@arpadroid/messages": "^1.1.0",
         "@arpadroid/navigation": "^1.1.0",
         "@arpadroid/resources": "^1.1.0",
         "@arpadroid/services": "^1.1.0",
