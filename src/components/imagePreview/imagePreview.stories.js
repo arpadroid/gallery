@@ -152,6 +152,9 @@ export const TestMultiple = {
 
         await step('Clicks next and shows next image', async () => {
             const dialog = imagePreview.nodes.dialog;
+            await waitFor(() => {
+                expect(dialog.querySelector('.galleryNext button')).toBeInTheDocument();
+            });
             const nextButton = dialog.querySelector('.galleryNext button');
             expect(nextButton).toBeInTheDocument();
             await userEvent.click(nextButton, { delay: 50 });
