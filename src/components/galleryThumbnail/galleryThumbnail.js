@@ -1,6 +1,6 @@
 /**
  * @typedef {import('@arpadroid/resources').ListResource} ListResource
- * @typedef {import('./galleryThumbnail.types').GalleryThumbnailConfigType} GalleryThumbnailConfigType
+ * @typedef {import('./galleryThumbnail.types.js').GalleryThumbnailConfigType} GalleryThumbnailConfigType
  * @typedef {import('../galleryThumbnails/galleryThumbnails.js').default} GalleryThumbnails
  * @typedef {import('../gallery/gallery.js').default} Gallery
  * @typedef {import('../galleryItem/galleryItem.js').default} GalleryItem

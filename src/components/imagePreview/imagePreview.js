@@ -1,5 +1,5 @@
 /**
- * @typedef {import('./imagePreview.types').ImagePreviewConfigType} ImagePreviewConfigType
+ * @typedef {import('./imagePreview.types.js').ImagePreviewConfigType} ImagePreviewConfigType
  * @typedef {import('@arpadroid/ui').Dialog} Dialog
  * @typedef {import('@arpadroid/ui').ArpaZone} ArpaZone
  * @typedef {import('../gallery/gallery.js').default} Gallery

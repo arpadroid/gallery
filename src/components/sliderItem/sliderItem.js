@@ -1,8 +1,8 @@
 /**
- * @typedef {import('./sliderItem.types').SliderItemConfigType} SliderItemConfigType
+ * @typedef {import('./sliderItem.types.js').SliderItemConfigType} SliderItemConfigType
  */
 import { mergeObjects, defineCustomElement } from '@arpadroid/tools';
-import GalleryItem from '../galleryItem/galleryItem';
+import GalleryItem from '../galleryItem/galleryItem.js';
 const html = String.raw;
 class SliderItem extends GalleryItem {
     /** @type {SliderItemConfigType} */

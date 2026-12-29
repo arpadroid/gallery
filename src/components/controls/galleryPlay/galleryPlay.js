@@ -1,5 +1,5 @@
 /**
- * @typedef {import('./galleryPlay.types').GalleryPlayConfigType} GalleryPlayConfigType
+ * @typedef {import('./galleryPlay.types.js').GalleryPlayConfigType} GalleryPlayConfigType
  */
 import { defineCustomElement, mergeObjects } from '@arpadroid/tools';
 import GalleryControl from '../../galleryControl/galleryControl.js';

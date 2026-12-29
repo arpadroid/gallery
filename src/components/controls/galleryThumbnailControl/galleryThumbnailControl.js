@@ -1,11 +1,11 @@
 /**
- * @typedef {import('./galleryThumbnailControl.types').GalleryThumbnailControlConfigType} GalleryThumbnailControlConfigType
- * @typedef {import('./galleryThumbnailControl.types').ThumbnailsPositionType} ThumbnailsPositionType
- * @typedef {import('../../gallery/gallery').GallerySettings} GallerySettings
- * @typedef {import('../../galleryThumbnails/galleryThumbnails').default} GalleryThumbnails
+ * @typedef {import('./galleryThumbnailControl.types.js').GalleryThumbnailControlConfigType} GalleryThumbnailControlConfigType
+ * @typedef {import('./galleryThumbnailControl.types.js').ThumbnailsPositionType} ThumbnailsPositionType
+ * @typedef {import('../../gallery/gallery.js').GallerySettings} GallerySettings
+ * @typedef {import('../../galleryThumbnails/galleryThumbnails.js').default} GalleryThumbnails
  */
 import { defineCustomElement, renderNode, mergeObjects } from '@arpadroid/tools';
-import GalleryControl from '../../galleryControl/galleryControl';
+import GalleryControl from '../../galleryControl/galleryControl.js';
 
 const html = String.raw;
 class GalleryThumbnailControl extends GalleryControl {

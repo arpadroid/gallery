@@ -1,4 +1,4 @@
-import { GalleryControlConfigType } from '../../galleryControl/galleryControl.types';
+import { GalleryControlConfigType } from '../../galleryControl/galleryControl.types.js';
 
 export type GalleryPlayConfigType = GalleryControlConfigType & {
     labelPause?: string;

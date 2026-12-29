@@ -1,5 +1,5 @@
 /**
- * @typedef {import('./galleryDarkMode.types').GalleryDarkModeConfigType} GalleryDarkModeConfigType
+ * @typedef {import('./galleryDarkMode.types.js').GalleryDarkModeConfigType} GalleryDarkModeConfigType
  */
 import { defineCustomElement, mergeObjects } from '@arpadroid/tools';
 import GalleryControl from '../../galleryControl/galleryControl.js';

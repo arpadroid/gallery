@@ -1,5 +1,5 @@
 import { defineCustomElement, mergeObjects } from '@arpadroid/tools';
-import GalleryControl from '../../galleryControl/galleryControl';
+import GalleryControl from '../../galleryControl/galleryControl.js';
 
 class GalleryPrevious extends GalleryControl {
     getDefaultConfig() {

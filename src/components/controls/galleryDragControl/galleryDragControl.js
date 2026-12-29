@@ -1,5 +1,5 @@
 /**
- * @typedef {import('./galleryDragControl.types').GalleryDragConfigType} GalleryDragConfigType
+ * @typedef {import('./galleryDragControl.types.js').GalleryDragConfigType} GalleryDragConfigType
  * @typedef {import('../../gallery/gallery.js').default} Gallery
  * @typedef {import('@arpadroid/resources').ListResource} ListResource
  */

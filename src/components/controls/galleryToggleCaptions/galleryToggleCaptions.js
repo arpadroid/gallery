@@ -1,5 +1,5 @@
 /**
- * @typedef {import('./galleryToggleCaptions.types').GalleryToggleCaptionsConfigType} GalleryToggleCaptionsConfigType
+ * @typedef {import('./galleryToggleCaptions.types.js').GalleryToggleCaptionsConfigType} GalleryToggleCaptionsConfigType
  */
 import { defineCustomElement } from '@arpadroid/tools';
 import GalleryControl from '../../galleryControl/galleryControl.js';

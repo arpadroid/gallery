@@ -1,4 +1,4 @@
-import { GalleryConfigType } from '../gallery/gallery.types';
+import { GalleryConfigType } from '../gallery/gallery.types.js';
 
 export type SlideConfigType = {
     contentOverlay?: boolean;

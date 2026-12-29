@@ -1,5 +1,5 @@
 /**
- * @typedef {import('./galleryItem.types').GalleryItemConfigType} GalleryItemConfigType
+ * @typedef {import('./galleryItem.types.js').GalleryItemConfigType} GalleryItemConfigType
  */
 import { ListManagerItem } from '@arpadroid/list-manager';
 import { mergeObjects, defineCustomElement } from '@arpadroid/tools';

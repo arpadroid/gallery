@@ -3,7 +3,7 @@
  * @typedef {import('@arpadroid/ui').IconButton} IconButton
  * @typedef {import('@arpadroid/ui').Tooltip} Tooltip
  * @typedef {import('../gallery/gallery.js').default} Gallery
- * @typedef {import('./galleryControl.types').GalleryControlConfigType} GalleryControlConfigType
+ * @typedef {import('./galleryControl.types.js').GalleryControlConfigType} GalleryControlConfigType
  */
 import { ArpaElement, getArpaElementMatch } from '@arpadroid/ui';
 import {

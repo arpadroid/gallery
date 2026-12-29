@@ -1,11 +1,11 @@
 /**
  * @typedef {import('@arpadroid/ui').Pager} Pager
  * @typedef {import('@arpadroid/ui').Image} Image
- * @typedef {import('../../galleryThumbnail/galleryThumbnail').default} GalleryThumbnail
+ * @typedef {import('../../galleryThumbnail/galleryThumbnail.js').default} GalleryThumbnail
  * @typedef {import('@arpadroid/resources').ListResourceItemType} ListResourceItemType
  */
 import { attrString, defineCustomElement, $attr } from '@arpadroid/tools';
-import GalleryControl from '../../galleryControl/galleryControl';
+import GalleryControl from '../../galleryControl/galleryControl.js';
 import { Tooltip } from '@arpadroid/ui';
 
 const html = String.raw;
@@ -23,7 +23,7 @@ class GalleryDots extends GalleryControl {
 
     /**
      * Returns the default configuration for the gallery dots.
-     * @returns {import('./galleryDots.types').GalleryDotsConfigType}
+     * @returns {import('./galleryDots.types.js').GalleryDotsConfigType}
      */
     getDefaultConfig() {
         this.i18nKey = 'gallery.galleryDots';

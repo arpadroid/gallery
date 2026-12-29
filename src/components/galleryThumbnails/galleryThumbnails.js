@@ -1,13 +1,13 @@
 /**
- * @typedef {import('../gallery/gallery').default} Gallery
+ * @typedef {import('../gallery/gallery.js').default} Gallery
  * @typedef {import('@arpadroid/resources').ListResource} ListResource
  * @typedef {import('../galleryItem/galleryItem.js').default} GalleryItem
- * @typedef {import('../galleryItem/galleryItem.types').GalleryItemConfigType} GalleryItemConfigType
- * @typedef {import('./galleryThumbnails.types').GalleryThumbnailsConfigType} GalleryThumbnailsConfigType
- * @typedef {import('../controls/gallerySettings/gallerySettings').GalleryThumbnailControl} GalleryThumbnailControl
+ * @typedef {import('../galleryItem/galleryItem.types.js').GalleryItemConfigType} GalleryItemConfigType
+ * @typedef {import('./galleryThumbnails.types.js').GalleryThumbnailsConfigType} GalleryThumbnailsConfigType
+ * @typedef {import('../controls/gallerySettings/gallerySettings.js').GalleryThumbnailControl} GalleryThumbnailControl
  */
 import { List } from '@arpadroid/lists';
-import GalleryThumbnail from '../galleryThumbnail/galleryThumbnail';
+import GalleryThumbnail from '../galleryThumbnail/galleryThumbnail.js';
 import { mergeObjects, mapHTML, defineCustomElement } from '@arpadroid/tools';
 import { Tooltip } from '@arpadroid/ui';
 

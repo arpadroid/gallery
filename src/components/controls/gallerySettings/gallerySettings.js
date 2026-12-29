@@ -3,19 +3,19 @@
  * @typedef {import('@arpadroid/resources').ListFilter} ListFilter
  * @typedef {import('@arpadroid/forms').FormComponent} FormComponent
  * @typedef {import('@arpadroid/forms').Field} Field
- * @typedef {import('../../gallery/gallery').default} Gallery
+ * @typedef {import('../../gallery/gallery.js').default} Gallery
  * @typedef {import('@arpadroid/forms').SelectCombo} SelectCombo
  * @typedef {import('@arpadroid/forms').NumberField} NumberField
- * @typedef {import('../galleryThumbnailControl/galleryThumbnailControl').default} GalleryThumbnailControl
+ * @typedef {import('../galleryThumbnailControl/galleryThumbnailControl.js').default} GalleryThumbnailControl
  * @typedef {import('@arpadroid/navigation').IconMenu} IconMenu
- * @typedef {import('./gallerySettings.types').GallerySettingsConfigType} GallerySettingsConfigType
- * @typedef {import('./gallerySettings.types').GallerySettingsType} GallerySettingsType
- * @typedef {import('../galleryThumbnailControl/galleryThumbnailControl').ThumbnailsPositionType} ThumbnailsPositionType
+ * @typedef {import('./gallerySettings.types.js').GallerySettingsConfigType} GallerySettingsConfigType
+ * @typedef {import('./gallerySettings.types.js').GallerySettingsType} GallerySettingsType
+ * @typedef {import('../galleryThumbnailControl/galleryThumbnailControl.js').ThumbnailsPositionType} ThumbnailsPositionType
  * @typedef {import('@arpadroid/ui').Tooltip} Tooltip
  * @typedef {import('@arpadroid/navigation').NavList} NavList
  */
 import { mergeObjects, defineCustomElement } from '@arpadroid/tools';
-import GalleryControl from '../../galleryControl/galleryControl';
+import GalleryControl from '../../galleryControl/galleryControl.js';
 
 const html = String.raw;
 class GallerySettings extends GalleryControl {

@@ -3,7 +3,7 @@
  * @typedef {import('@arpadroid/forms').FormComponent} FormComponent
  */
 import { defineCustomElement, mergeObjects } from '@arpadroid/tools';
-import GalleryControl from '../../galleryControl/galleryControl';
+import GalleryControl from '../../galleryControl/galleryControl.js';
 
 const html = String.raw;
 class GalleryInput extends GalleryControl {
