@@ -1,6 +1,6 @@
 import { ListManagerConfigType } from '@arpadroid/list-manager';
-import { ThumbnailsPositionType } from '../controls/galleryThumbnailControl/galleryThumbnailControl.types';
-import { GalleryItem } from '../..';
+import { ThumbnailsPositionType } from '../controls/galleryThumbnailControl/galleryThumbnailControl.types.js';
+import GalleryItem  from '../galleryItem/galleryItem.js';
 
 export type GalleryConfigType = Omit<ListManagerConfigType, 'itemComponent'> & {
     activeClass?: string;
