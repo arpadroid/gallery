@@ -13,7 +13,8 @@ const html = String.raw;
 
 /** @type {Meta} */
 const ImageSliderStory = {
-    title: 'Gallery/Image Slider',
+    id: 'gallery-image-slider',
+    title: 'Gallery/Components/Image Slider',
     component: 'image-slider',
     parameters: {
         layout: 'flexColumn'

@@ -14,7 +14,7 @@ import { expect, waitFor, userEvent } from 'storybook/test';
 /** @type {Meta} */
 const GalleryDarkModeStory = {
     ...GalleryStory,
-    title: 'Gallery/Controls/Dark Mode',
+    title: 'Gallery/Gallery/Controls/Dark Mode',
     args: {
         ...GalleryStory.args,
         controls: 'darkMode',

@@ -16,7 +16,7 @@ const captionText =
 
 /** @type {Meta} */
 const ImagePreviewStory = {
-    title: 'Gallery/Image Preview',
+    title: 'Gallery/Components/Image Preview',
     args: {
         dialogContainer: '#storybook-root',
         id: 'image-preview',
