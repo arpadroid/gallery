@@ -4,9 +4,23 @@
 ![node version](https://img.shields.io/badge/node-%3E%3D22.22.0-lightyellow)
 ![npm version](https://img.shields.io/badge/npm-%3E%3D10.9.3-pink)
 
-> **_Links:_** 🌐 [Repository](https://github.com/arpadroid/gallery) | 📝 [Changelog](CHANGELOG.md) | 🐛 [Issues](https://github.com/arpadroid/gallery/issues)
+> **_Links:_** 🌐 [Repository](https://github.com/arpadroid/gallery) | 📝 [Changelog](CHANGELOG.md) | 🐛 [Issues](https://github.com/arpadroid/gallery/issues) | 📋 [Custom Elements](custom-elements.json) | 🤝 [Contributing](#contributing)
 
 > Image gallery and slider web components for Arpadroid applications.
+
+<details class="toc">
+<summary><strong>📑 Table Of Contents</strong></summary>
+
+- [Installation](#-installation)
+- [Quick Start](#-quick-start)
+- [Component Options](#-component-options)
+- [Public API](#-public-api)
+- [Package Subpaths](#-package-subpaths)
+- [Development](#-development)
+- [Contributing](#-contributing)
+- [License](#-license)
+
+</details>
 
 ## 📦 Installation
 
@@ -51,9 +65,7 @@ This is the simplest Storybook pattern: add `<gallery-item>` children directly i
         image="/test-assets/artworks/blue-ii.jpg"
         thumbnail="/test-assets/artworks/blue-ii.jpg"
     >
-        <arpa-zone name="caption">
-            A study of blue forms, shape, movement, and Surrealist imagery.
-        </arpa-zone>
+        <arpa-zone name="caption"> A study of blue forms, shape, movement, and Surrealist imagery. </arpa-zone>
     </gallery-item>
 </arpa-gallery>
 ```
@@ -69,12 +81,7 @@ Use `<image-slider>` for a content-overlaid slider. `<slider-item>` exposes the 
     import '@arpadroid/gallery';
 </script>
 
-<image-slider
-    id="travel-slider"
-    content-theme="light"
-    content-position="bottom"
-    content-overlay
->
+<image-slider id="travel-slider" content-theme="light" content-position="bottom" content-overlay>
     <slider-item
         title="Greece"
         caption="Beauty begins where the eye stops asking for certainty."
@@ -114,24 +121,24 @@ await slider.onRendered({ patient: true });
 
 ### Gallery attributes
 
-| Attribute | Values | Default | Purpose |
-| --- | --- | --- | --- |
-| `thumbnails-position` | `bottom`, `top`, `left`, `right` | `bottom` | Places the thumbnail rail |
-| `activity-timeout` | milliseconds | `3000` | Hides active controls after inactivity |
-| `play-interval` | seconds | `5` | Sets the autoplay interval |
-| `autoplay` | boolean attribute | `false` | Starts playback during initialization |
-| `controls-hidden-class` | CSS class name | `gallery--hide-controls` | Sets the inactive controls class |
+| Attribute               | Values                           | Default                  | Purpose                                |
+| ----------------------- | -------------------------------- | ------------------------ | -------------------------------------- |
+| `thumbnails-position`   | `bottom`, `top`, `left`, `right` | `bottom`                 | Places the thumbnail rail              |
+| `activity-timeout`      | milliseconds                     | `3000`                   | Hides active controls after inactivity |
+| `play-interval`         | seconds                          | `5`                      | Sets the autoplay interval             |
+| `autoplay`              | boolean attribute                | `false`                  | Starts playback during initialization  |
+| `controls-hidden-class` | CSS class name                   | `gallery--hide-controls` | Sets the inactive controls class       |
 
 ### Slider attributes
 
-| Attribute | Values | Purpose |
-| --- | --- | --- |
-| `content-position` | `top`, `bottom`, `left`, `right` | Positions item content |
-| `content-align` | `start`, `center`, `end` | Aligns item content |
-| `content-theme` | `dark`, `medium`, `light` | Sets item content contrast |
-| `content-overlay` | boolean attribute | Overlays content over the slide |
-| `content-overlay-bg` | boolean attribute | Adds an overlay background |
-| `content-weight` | `thin`, `normal`, `bold` | Controls content text weight |
+| Attribute            | Values                           | Purpose                         |
+| -------------------- | -------------------------------- | ------------------------------- |
+| `content-position`   | `top`, `bottom`, `left`, `right` | Positions item content          |
+| `content-align`      | `start`, `center`, `end`         | Aligns item content             |
+| `content-theme`      | `dark`, `medium`, `light`        | Sets item content contrast      |
+| `content-overlay`    | boolean attribute                | Overlays content over the slide |
+| `content-overlay-bg` | boolean attribute                | Adds an overlay background      |
+| `content-weight`     | `thin`, `normal`, `bold`         | Controls content text weight    |
 
 ## 📦 Public API
 
@@ -180,3 +187,11 @@ npm run check:types
 npm run lint
 npm test
 ```
+
+## 🤝 Contributing
+
+Issues and contribution requests should be submitted through the [repository issue tracker](https://github.com/arpadroid/gallery/issues).
+
+## 📄 License
+
+MIT License - see [LICENSE](LICENSE) for details.
